@@ -185,6 +185,7 @@ string LOOT_Suffix(int nItemNum);
 int LOOT_IsEarlyGame();
 int LOOT_IsLateGame();
 int LOOT_IsVeryEarlyGame();
+int LOOT_HasClothes();
 int LOOT_HasRockets();
 int LOOT_UniqueItemBit(int nItemType, int nItemNum);
 string LOOT_UniqueItemTag(int nItemType, int nItemNum);
@@ -350,6 +351,22 @@ int LOOT_IsVeryEarlyGame() {
 	if (GetGlobalBoolean("201_FIRST_ENTER"))
 		return FALSE;
 	return TRUE;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_HasClothes
+
+	Checks whether the player has access to clothes.
+	
+	True if the player has met HK-50 after exiting the mining tunnels.
+
+	JC 2025-12-12                                                             */
+////////////////////////////////////////////////////////////////////////////////
+int LOOT_HasClothes() {
+	if (GetGlobalNumber("103PER_Talk_HK50") > 0) {
+		return TRUE;
+	}
+	return FALSE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -617,16 +634,27 @@ void LOOT_DebugItem(int nItemLevel, int nClass, int nType, int nSubtype, int nVa
 	
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2025-08-29                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSpecificClass(int nItemLevel) {
 	int nItemType;
-	// Player shouldn't find armor early on when they're meant to be naked
-	if (GetGlobalNumber("103PER_Talk_HK50") <= 0)
-		nItemType = 100 * (Random(3) + 1);
+	// Player shouldn't find armor early on when they're meant to be naked, but
+	// should be more likely to get armor later on Peragus to compensate
+	if (LOOT_IsVeryEarlyGame()) {
+		if (LOOT_HasClothes()) {
+			if (Random(5) < 2)
+				nItemType = 400;
+			else
+				nItemType = 100 * (Random(4) + 1);
+		}
+		else {
+			nItemType = 100 * (Random(3) + 1);
+		}
+	}
 	// Droid items and disposables aren't included in random loot
-	else
+	else {
 		nItemType = 100 * (Random(4) + 1);
+	}
 	// Roll for item class
 	// Equipment more common, upgrades less common
 	if (nItemType == 200 && Random(2))
@@ -4160,7 +4188,7 @@ void PlaceTreasureDroid(object oContainer, int numberOfItems, int nItemType) {
 
 	Places treasure on Peragus.
 
-	12% chance equipment
+	12% chance equipment/armor (7% chance armor if clothes are available)
 	5% chance Peragus weapons
 	1% chance ranged upgrades
 	1% chance melee upgrades
@@ -4170,7 +4198,7 @@ void PlaceTreasureDroid(object oContainer, int numberOfItems, int nItemType) {
 	- numberOfItems: Number of items to place
 	- nItemType: Type of item (item classifications)
 
-	JC 2022-05-26                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceTreasurePeragus(object oContainer, int numberOfItems, int nItemType) {
 	int nRoll;	
@@ -4182,16 +4210,24 @@ void PlaceTreasurePeragus(object oContainer, int numberOfItems, int nItemType) {
 	else {
 		nRoll = Random(100) + GetGlobalNumber("000_RareItemChance");
 		// I believe it is intentional that the rare item chance is not reset
-		if (nRoll >= 88)
-			PlaceTreasure(oContainer, numberOfItems, 300); // Equipment
-		else if (nRoll >= 83)
+		if (nRoll >= 88) {
+			if (nRoll >= 93 && LOOT_HasClothes())
+				PlaceTreasure(oContainer, numberOfItems, 400); // Armor
+			else
+				PlaceTreasure(oContainer, numberOfItems, 300); // Equipment
+		}
+		else if (nRoll >= 83) {
 			PlaceTreasure(oContainer, numberOfItems, 150); // Peragus weapons
-		else if (nRoll >= 82)
+		}
+		else if (nRoll >= 82) {
 			PlaceTreasure(oContainer, numberOfItems, 210); // Ranged upgrades
-		else if (nRoll >= 81)
+		}
+		else if (nRoll >= 81) {
 			PlaceTreasure(oContainer, numberOfItems, 220); // Melee upgrades
-		else if (nRoll >= 80)
+		}
+		else if (nRoll >= 80) {
 			PlaceTreasure(oContainer, numberOfItems, 232); // Underlays
+		}
 		// Disposables
 		else {
 			IncrementGlobalNumber("000_RareItemChance", 3);
