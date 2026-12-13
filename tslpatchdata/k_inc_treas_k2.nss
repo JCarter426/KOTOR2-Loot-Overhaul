@@ -537,11 +537,11 @@ string LOOT_UniqueGlobal(int nItemType) {
 ////////////////////////////////////////////////////////////////////////////////
 /*	LOOT_GetUniqueGlobalState
 
-	Returns the corrected value for a unique item global.
+	Returns the state of a unique item global as a 1-byte unsigned value.
 
 	- nItemType: Item type (item classifications)
 
-	JC 2026-12-11                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetUniqueGlobalState(int nItemType) {
 	int nGlobal = GetGlobalNumber(LOOT_UniqueGlobal(nItemType));
@@ -563,10 +563,12 @@ int LOOT_GetUniqueGlobalState(int nItemType) {
 	- nItemType: Item type (item classifications)
 	- nItemID: Unique item ID (unique item index)
 
-	JC 2019-09-07                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetUniqueFound(int nItemType, int nItemNum) {
-	return LOOT_GetUniqueGlobalState(nItemType) >> (LOOT_UniqueItemBit(nItemType, nItemNum));
+	if (LOOT_GetUniqueGlobalState(nItemType) & (1 << LOOT_UniqueItemBit(nItemType, nItemNum)))
+		return TRUE;
+	return FALSE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -578,24 +580,31 @@ int LOOT_GetUniqueFound(int nItemType, int nItemNum) {
 	- nItemID: Unique item ID (unique item index)
 	- nState: Set whether it's been found or not (TRUE or FALSE);
 
-	Warning: This will only work if the global is already set to the opposite
-	state, so you need to check before you set.
-
-	JC 2019-09-07                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void LOOT_SetUniqueFound(int nItemType, int nItemNum, int nState) {
 	string sGlobal = LOOT_UniqueGlobal(nItemType);
 	int nGlobal = GetGlobalNumber(sGlobal);
-	int nAdjust = 1 << LOOT_UniqueItemBit(nItemType, nItemNum);
+	int nMask = 1 << LOOT_UniqueItemBit(nItemType, nItemNum);
 	
-	// 2 Onasi Blasters are permitted, so we have to switch IDs for the second
-	if ((nItemType == 111 && nAdjust == 8) && LOOT_GetUniqueFound(111, 22))
-		nAdjust <<= 1;
+	// Convert to unsigned
+	if (nGlobal < 0)
+		nGlobal += 256;
+		
+	// 2 Onasi Blasters are permitted
+	if (nItemType == 111 && (nGlobal & nMask))
+		nMask <<= 1;
 
 	if (nState)
-		SetGlobalNumber(sGlobal, nGlobal | nAdjust);
+		nGlobal |= nMask;
 	else
-		SetGlobalNumber(sGlobal, nGlobal & ~nAdjust);
+		nGlobal &= ~nMask & 0x000000FF;
+	
+	// Convert back to signed 
+	if (nGlobal > 128)
+		nGlobal -= 256;
+	
+	SetGlobalNumber(sGlobal, nGlobal);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2508,7 +2517,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 	if (nItemNum >= 23) {
 		nGlobal = LOOT_GetUniqueGlobalState(441);
 		// If we found it before, replace it
-		if (nGlobal >> LOOT_UniqueItemBit(441, nItemNum)) {
+		if (nGlobal & (1 << LOOT_UniqueItemBit(441, nItemNum))) {
 			if (nGlobal == 255)
 				nItemNum = 0;
 			else {
@@ -2518,7 +2527,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 				// Start with numbers less than what we rolled and look for a
 				// unique item we haven't found yet
 				while (i >= 23) {
-					if (!(nGlobal >> LOOT_UniqueItemBit(441, i))) {
+					if (!(nGlobal & (1 << LOOT_UniqueItemBit(441, i)))) {
 						nItemNum = i;
 						i = 0;
 					}
@@ -2527,7 +2536,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 				}
 				// If none were found, increase the number until we find one
 				while (i > 0 && j <= 30) {
-					if (!(nGlobal >> LOOT_UniqueItemBit(441, j))) {
+					if (!(nGlobal & (1 << LOOT_UniqueItemBit(441, j)))) {
 						nItemNum = j;
 						i = 0;
 					}
