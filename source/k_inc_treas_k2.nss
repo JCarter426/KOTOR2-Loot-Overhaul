@@ -283,7 +283,7 @@ void PlaceHKFactoryTreasure(object oContainer = OBJECT_SELF, int numberOfItems =
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_D(int nSize) {
 	int nRoll = Random(nSize) + 1;
-	if( nRoll <= nSize / 2 )
+	if (nRoll <= nSize / 2)
 		nRoll += Random(nSize / 2);
 	return nRoll;
 }
@@ -296,19 +296,19 @@ int LOOT_D(int nSize) {
 	JC 2024-04-27                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 string LOOT_Suffix(int nItemNum) {
-	if( nItemNum == 0 )
+	if (nItemNum == 0)
 		return "";
-	if( nItemNum < 0 )
+	if (nItemNum < 0)
 		return "01";
-	if( nItemNum < 10 )
+	if (nItemNum < 10)
 		return "0" + IntToString(nItemNum);
 	if (nItemNum < 100 )
 		return IntToString(nItemNum);
-	if( nItemNum == 100 )
+	if (nItemNum == 100)
 		return "x01";
-	if( nItemNum > 100 && nItemNum < 110 )
+	if (nItemNum > 100 && nItemNum < 110)
 		return "x0" + IntToString(nItemNum - 100);
-	if( nItemNum >=  110 )
+	if (nItemNum >=  110)
 		return "x" + IntToString(nItemNum - 100);
 	return "";
 }
@@ -321,7 +321,7 @@ string LOOT_Suffix(int nItemNum) {
 	JC 2025-08-26                                                      */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_IsEarlyGame() {
-	if( GetGlobalNumber("262_Escape_Telos") > 0 )
+	if (GetGlobalNumber("262_Escape_Telos") > 0)
 		return FALSE;
 	return TRUE;
 }
@@ -334,7 +334,7 @@ int LOOT_IsEarlyGame() {
 	JC 2025-08-26                                                      */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_IsLateGame() {
-	if( GetGlobalBoolean("221_FIRST_ENTER") )
+	if (GetGlobalBoolean("221_FIRST_ENTER"))
 		return TRUE;
 	return FALSE;
 }
@@ -347,7 +347,7 @@ int LOOT_IsLateGame() {
 	JC 2025-08-26                                                      */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_IsVeryEarlyGame() {
-	if( GetGlobalBoolean("201_FIRST_ENTER") )
+	if (GetGlobalBoolean("201_FIRST_ENTER"))
 		return FALSE;
 	return TRUE;
 }
@@ -361,107 +361,81 @@ int LOOT_IsVeryEarlyGame() {
 	- nItemType: Item type (item classifications)
 	- nItemNum: Item variation number
 
-	JC 2020-09-07                                                             */
+	JC 2026-12-11                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_UniqueItemID(int nItemType, int nItemNum) {
-	int nItemID;
-
 	switch( nItemType ) {
 	// Light Armor
 	case 411: // Qel-Droma
-		nItemID = 0;
-		break;
+		return 0;
 	// Medium Armor
 	case 421:
 		switch( nItemNum ) {
 		case 11: // Exar Kun
-			nItemID = 1;
-			break;
+			return 1;
 		case 15: // Jamoh Hogra
-			nItemID = 2;
-			break;
+			return 2;
 		}
 		break;
 	// Blaster Pistol
 	case 111:
 		switch( nItemNum ) {
 		case 22: // Onasi
-			nItemID = 3;
-			break;
+			return 3;
 		case -1: // Onasi II
 			// Second Onasi blaster requires spooky non-existent item number
 			return 4;
-			break;
 		case 30: // Freedon Nadd
-			nItemID = 5;
-			break;
+			return 5;
 		}
 		break;
 	// Melee
 	case 131: // Freyyr
-		nItemID = 6;
-		break;
+		return 6;
 	// Armband
 	case 351: // Vao
-		nItemID = 102;
-		break;
+		return 102;
 	// Belt
 	case 311: // Qel-Droma
-		nItemID = 0;
-		break;
+		return 0;
 	// Gloves
 	case 321: // Ossuk
-		nItemID = 2;
-		break;
+		return 2;
 	// Headgear
 	case 331:
 		switch( nItemNum ) {
 		case 25: // Saresh
-			nItemID = 3;
-			break;
+			return 3;
 		case 26: // Bindo
-			nItemID = 4;
-			break;
+			return 4;
 		}
 		break;
 	// Upgrade - Lightsaber - Power Crystal
 	case 244: // Solari
-		nItemID = 5;
-		break;
+		return 5;
 	// Robes
 	case 441:
 		switch( nItemNum ) {
 		case 23: // Arca
-			nItemID = 0;
-			break;
+			return 0;
 		case 24: // Aleema
-			nItemID = 1;
-			break;
+			return 1;
 		case 25: // Sylvar
-			nItemID = 2;
-			break;
+			return 2;
 		case 26: // Malak
-			nItemID = 3;
-			break;
+			return 3;
 		case 27: // Jolee
-			nItemID = 4;
-			break;
+			return 4;
 		case 28: // Thon
-			nItemID = 5;
-			break;
+			return 5;
 		case 29: // Crado
-			nItemID = 6;
-			break;
+			return 6;
 		case 30: // Nomi
-			nItemID = 7;
-			break;
+			return 7;
 		}
 		break;
-	default:
-		nItemID = 0;
-	}
-	
-	return nItemID;
+	}	
+	return 0;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -476,10 +450,10 @@ int LOOT_UniqueItemID(int nItemType, int nItemNum) {
 ////////////////////////////////////////////////////////////////////////////////
 string LOOT_UniqueItemTag(int nItemType, int nItemNum) {
 	// Exception for Vao Armband
-	if( nItemType == 351 )
+	if (nItemType == 351)
 		return "a_band_x02";
 	// Exception for 2nd Onasi Blaster
-	if( nItemType == 111 && nItemNum == -1 )
+	if (nItemType == 111 && nItemNum == -1)
 		return "w_blaste_22";
 	// Otherwise, prefix + suffix
 	return GetItemPrefix(nItemType) + LOOT_Suffix(nItemNum);
@@ -526,14 +500,15 @@ string LOOT_UniqueGlobal(int nItemType) {
 
 	- nItemType: Item type (item classifications)
 
-	JC 2019-08-06                                                             */
+	JC 2026-12-11                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetUniqueGlobalState(int nItemType) {
 	int nGlobal = GetGlobalNumber(LOOT_UniqueGlobal(nItemType));
 	
-	// 128 is stored as -128 for reasons, so the global has to be converted
-	// first if it has a negative value
-	if( nGlobal < 0 )
+	// 128 is stored as -128 because the underlying type is a signed 8-bit
+	// integer, so the global has to be converted first if it has a negative
+	// value
+	if (nGlobal < 0)
 		nGlobal += 256;
 
 	return nGlobal;
@@ -573,10 +548,10 @@ void LOOT_SetUniqueFound(int nItemType, int nItemNum, int nState) {
 	int nAdjust = 1 << LOOT_UniqueItemID(nItemType, nItemNum);
 	
 	// 2 Onasi Blasters are permitted, so we have to switch IDs for the second
-	if( (nItemType == 111 && nAdjust == 8) && LOOT_GetUniqueFound(111, 22) )
+	if ((nItemType == 111 && nAdjust == 8) && LOOT_GetUniqueFound(111, 22))
 		nAdjust <<= 1;
 
-	if( nState )
+	if (nState)
 		SetGlobalNumber(sGlobal, nGlobal | nAdjust);
 	else
 		SetGlobalNumber(sGlobal, nGlobal & ~nAdjust);
@@ -623,14 +598,14 @@ void LOOT_DebugItem(int nItemLevel, int nClass, int nType, int nSubtype, int nVa
 int LOOT_GetSpecificClass(int nItemLevel) {
 	int nItemType;
 	// Player shouldn't find armor early on when they're meant to be naked
-	if( GetGlobalNumber("103PER_Talk_HK50") <= 0 )
+	if (GetGlobalNumber("103PER_Talk_HK50") <= 0)
 		nItemType = 100 * (Random(3) + 1);
 	// Droid items and disposables aren't included in random loot
 	else
 		nItemType = 100 * (Random(4) + 1);
 	// Roll for item class
 	// Equipment more common, upgrades less common
-	if( nItemType == 200 && Random(2) )
+	if (nItemType == 200 && Random(2))
 		nItemType = 300;
 	return nItemType;
 }
@@ -651,7 +626,7 @@ int LOOT_GetSpecificType(int nItemLevel, int nItemClass) {
 		return LOOT_GetWeaponType();
 	case 200: // Upgrades
 		// Restrict lightsaber upgrades
-		if( LOOT_IsEarlyGame() )
+		if (LOOT_IsEarlyGame())
 			return LOOT_GetUpgradeType(1);
 		return LOOT_GetUpgradeType(0);
 	case 300: // Equipment
@@ -797,7 +772,7 @@ int LOOT_GetSpecificVariation(int nItemLevel, int nItemType) {
 
 int LOOT_GetWeaponType() {
 	// Only Peragus weapons on Peragus
-	if( GetStringRight(GetModuleName(), 3) == "PER" )
+	if (GetStringRight(GetModuleName(), 3) == "PER")
 		return 150;
 	// Lightsabers aren't included in random loot
 	return 100 + 10 * (Random(3) + 1);
@@ -824,19 +799,19 @@ int LOOT_GetPistolNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Blaster Pistol --> Republic Blaster
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 		case 9: // Republic Blaster --> Mandalorian Blaster
-			if( nItemLevel >= 12 )
+			if (nItemLevel >= 12)
 				nRoll = 12;
 			else
 				nItemNum = nRoll;
 			break;
 		case 12: // Mandalorian Blaster --> Onasi Blaster
-			if( nItemLevel >= 22 )
+			if (nItemLevel >= 22)
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
@@ -844,7 +819,7 @@ int LOOT_GetPistolNum(int nItemLevel) {
 		case 22: // *Onasi Blaster*
 			// Replace with Micro-Pulse Blaster based on item level OR
 			// if two have already been found
-			if( nItemLevel >= 26 || LOOT_GetUniqueFound(111, -1) )
+			if (nItemLevel >= 26 || LOOT_GetUniqueFound(111, -1))
 				nRoll = 26;
 			else {
 				LOOT_SetUniqueFound(111, 22, TRUE);
@@ -853,90 +828,90 @@ int LOOT_GetPistolNum(int nItemLevel) {
 			break;
 
 		case 2: // Ion Blaster --> Aratech Droid Oxidizer
-			if( nItemLevel >= 10 )
+			if (nItemLevel >= 10)
 				nRoll = 10;
 			else
 				nItemNum = nRoll;
 			break;
 		case 10: // Aratech Droid Oxidizer --> Aratech Ionmaster
-			if( nItemLevel >= 21 )
+			if (nItemLevel >= 21)
 				nRoll = 21;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 3: // Field Survival Pistol --> Scout Enforcer
-			if( nItemLevel >= 7 )
+			if (nItemLevel >= 7)
 				nRoll = 7;
 			else
 				nItemNum = nRoll;
 			break;
 		case 7: // Scout Enforcer --> Watchman Blaster
-			if( nItemLevel >= 18 )
+			if (nItemLevel >= 18)
 				nRoll = 18;
 			else
 				nItemNum = nRoll;
 			break;
 		case 18: // Watchman Blaster --> Elite Watchman Blaster
-			if( nItemLevel >= 27 )
+			if (nItemLevel >= 27)
 				nRoll = 27;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 4: // Sonic Pistol --> Systech Aural Blaster
-			if( nItemLevel >= 8 )
+			if (nItemLevel >= 8)
 				nRoll = 8;
 			else
 				nItemNum = nRoll;
 			break;
 		case 8: // Systech Aural Blaster --> Arkanian Sonic Blaster
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 5: // Disruptor Pistol --> Sith Disruptor
-			if( nItemLevel >= 15 )
+			if (nItemLevel >= 15)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
 			break;
 		case 15: // Sith Disruptor --> Mandalorian Ripper
-			if( nItemLevel >= 20 )
+			if (nItemLevel >= 20)
 				nRoll = 20;
 			else
 				nItemNum = nRoll;
 			break;
 		case 20: // Mandalorian Ripper --> Mandalorian Disintegrator
-			if( nItemLevel >= 28 )
+			if (nItemLevel >= 28)
 				nRoll = 28;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 6: // Heavy Blaster Pistol --> Arkanian Heavy Pistol
-			if( nItemLevel >= 11 )
+			if (nItemLevel >= 11)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
 			break;
 		case 11: // Arkanian Heavy Pistol --> Mandalorian Heavy Blaster
-			if( nItemLevel >= 16 )
+			if (nItemLevel >= 16)
 				nRoll = 16;
 			else
 				nItemNum = nRoll;
 			break;
 		case 16: // Mandalorian Heavy Blaster --> Zabrak Heavy Blaster
-			if( nItemLevel >= 24 )
+			if (nItemLevel >= 24)
 				nRoll = 24;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 13: // Systech Static Blaster --> Systech Electric Blaster
-			if( nItemLevel >= 25 )
+			if (nItemLevel >= 25)
 				nRoll = 25;
 			else
 				nItemNum = nRoll;
@@ -944,7 +919,7 @@ int LOOT_GetPistolNum(int nItemLevel) {
 
 		case 30: // *Freedon Nadd's Blaster*
 			// If it was found before, replace with a random high level item
-			if( LOOT_GetUniqueFound(111, nRoll) )
+			if (LOOT_GetUniqueFound(111, nRoll))
 				nRoll = Random(6) + 24;
 			else {
 				LOOT_SetUniqueFound(111, 30, TRUE);
@@ -956,7 +931,7 @@ int LOOT_GetPistolNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -982,92 +957,92 @@ int LOOT_GetRifleNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Blaster Carbine --> Repeating Blaster Carbine
-			if( nItemLevel >= 6 )
+			if (nItemLevel >= 6)
 				nRoll = 6;
 			else
 				nItemNum = nRoll;
 			break;
 		case 6: // Repeating Blaster Carbine --> Heavy Repeating Blaster Carbine
-			if( nItemLevel >= 17 )
+			if (nItemLevel >= 17)
 				nRoll = 17;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 2: // Ion Carbine --> Ion Rifle
-			if( nItemLevel >= 7 )
+			if (nItemLevel >= 7)
 				nRoll = 7;
 			else
 				nItemNum = nRoll;
 			break;
 		case 7: // Ion Rifle --> Bothan Droid Disruptor
-			if( nItemLevel >= 15 )
+			if (nItemLevel >= 15)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
 			break;
 		case 15: // Bothan Droid Disruptor --> Verpine Droid Disruptor
-			if( nItemLevel >= 20 )
+			if (nItemLevel >= 20)
 				nRoll = 20;
 			else
 				nItemNum = nRoll;
 			break;
 		case 20: // Verpine Droid Disruptor --> Verpine Droid Disintegrator
-			if( nItemLevel >= 29 )
+			if (nItemLevel >= 29)
 				nRoll = 29;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 3: // Sonic Carbine --> Sonic Rifle
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 		case 9: // Sonic Rifle --> Sonic Disruptor
-			if( nItemLevel >= 27 )
+			if (nItemLevel >= 27)
 				nRoll = 27;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 4: // Blaster Rifle --> Arkanian Blaster Rifle
-			if( nItemLevel >= 12 )
+			if (nItemLevel >= 12)
 				nRoll = 12;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 5: // Bowcaster --> War Bowcaster
-			if( nItemLevel >= 11 )
+			if (nItemLevel >= 11)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 8: // Disruptor Carbine --> Disruptor Rifle
-			if( nItemLevel >= 13 )
+			if (nItemLevel >= 13)
 				nRoll = 13;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 10: // Repeating Blaster Rifle --> Heavy Repeating Rifle
-			if( nItemLevel >= 22 )
+			if (nItemLevel >= 22)
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
 			break;
 		case 22: // Heavy Repeating Rifle --> Mandalorian Heavy Repeater
-			if( nItemLevel >= 26 )
+			if (nItemLevel >= 26)
 				nRoll = 26;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 14: // Argazdan Riot Buster --> Slavemaster Stun Carbine
-			if( nItemLevel >= 25 )
+			if (nItemLevel >= 25)
 				nRoll = 25;
 			else
 				nItemNum = nRoll;
@@ -1077,7 +1052,7 @@ int LOOT_GetRifleNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -1104,79 +1079,79 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Short Sword --> Vibroblade
-			if( nItemLevel >= 5 )
+			if (nItemLevel >= 5)
 				nRoll = 5;
 			else
 				nItemNum = nRoll;
 			break;
 		case 5: // Vibroblade --> Zabrak Vibroblade
-			if( nItemLevel >= 10 )
+			if (nItemLevel >= 10)
 				nRoll = 10;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 2: // Long Sword --> Vibrosword
-			if( nItemLevel >= 6 )
+			if (nItemLevel >= 6)
 				nRoll = 6;
 			else
 				nItemNum = nRoll;
 			break;
 		case 6: // Vibrosword --> Echani Vibrosword
-			if( nItemLevel >= 21 )
+			if (nItemLevel >= 21)
 				nRoll = 21;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 3: // Energy Baton --> Exchange Negotiator
-			if( nItemLevel >= 8 )
+			if (nItemLevel >= 8)
 				nRoll = 8;
 			else
 				nItemNum = nRoll;
 			break;
 		case 8: // Exchange Negotiator --> Gand Silencer
-			if( nItemLevel >= 18 )
+			if (nItemLevel >= 18)
 				nRoll = 18;
 			else
 				nItemNum = nRoll;
 			break;
 		case 18: // Gand Silencer --> Gand Discharger
-			if( nItemLevel >= 29 )
+			if (nItemLevel >= 29)
 				nRoll = 29;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 4: // Quarterstaff --> Force Pike
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
 			break;
 		case 14: // Force Pike --> Gand Shockstaff
-			if( nItemLevel >= 23 )
+			if (nItemLevel >= 23)
 				nRoll = 23;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 7: // Double-Bladed Sword --> Vibro Double-Blade
-			if( nItemLevel >= 15 )
+			if (nItemLevel >= 15)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 11: // Rodian Blade --> Rodian Death Blade
-			if( nItemLevel >= 17 )
+			if (nItemLevel >= 17)
 				nRoll = 17;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 12: // Sith War Sword --> Sith Tremor Sword
-			if( nItemLevel >= 22 )
+			if (nItemLevel >= 22)
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
@@ -1184,7 +1159,7 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 
 		case 30: // *Freyyr's Warblade*
 			// If it was found before, replace with a random high level item
-			if( LOOT_GetUniqueFound(131, nRoll) )
+			if (LOOT_GetUniqueFound(131, nRoll))
 				nRoll = Random(10) + 20;
 			else {
 				LOOT_SetUniqueFound(131, 30, TRUE);
@@ -1196,7 +1171,7 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -1268,22 +1243,22 @@ int LOOT_GetSaberSubtype() {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSaberColor(int nItemLevel, int nColorType) {
 	// If we're using weighted odds, determine common or rare
-	if( nColorType == 0 ) {
-		if( nItemLevel > 20 )
+	if (nColorType == 0) {
+		if (nItemLevel > 20)
 			nItemLevel = 20; // caps the die at d100
-		if( Random(nItemLevel * 5) < 75 )
+		if (Random(nItemLevel * 5) < 75)
 			nColorType = 1; // Common
 		else
 			nColorType = 2; // Rare
 	}
 	int nColor;	
 	// Common
-	if( nColorType == 1 ) {
+	if (nColorType == 1) {
 		nColor = Random(9) / 2 + 1;
 	}
 	// Rare
-	else if( nColorType == 2 ) {
-		if( EXTRA_SABER_COLORS > 0 )
+	else if (nColorType == 2) {
+		if (EXTRA_SABER_COLORS > 0)
 			nColor = Random(4 + EXTRA_SABER_COLORS) + 7;
 		else
 			nColor = Random(4) + 8;
@@ -1293,7 +1268,7 @@ int LOOT_GetSaberColor(int nItemLevel, int nColorType) {
 		nColor = Random(10 + EXTRA_SABER_COLORS) + 1;
 		
 		// No #6 (Malak's saber).
-		if( nColor >= 6 ) {
+		if (nColor >= 6) {
 			nColor += 1;
 		}
 	}
@@ -1449,47 +1424,47 @@ int LOOT_GetUpgradeSubtype(int nItemType, int nFilter) {
 	// Ranged
 	case 210:
 		nRoll = Random(12);
-		if( nRoll < 5 )
+		if (nRoll < 5)
 			return 211; // Targeting Scope
-		if( nRoll < 9 )
+		if (nRoll < 9)
 			return 212; // Firing Chamber
 		return 213; // Power Pack
 	// Melee
 	case 220:
 		nRoll = Random(8);
-		if( nRoll < 3 )
+		if (nRoll < 3)
 			return 222; // Edge
-		if( nRoll < 6 )
+		if (nRoll < 6)
 			return 221; // Grip
 		return 223; // Energy Cell
 	// Armor
 	case 230:
 		nRoll = Random(5);
-		if( nRoll < 3 )
+		if (nRoll < 3)
 			return 232; // Underlay
 		return 231; // Overlay
 	// Lightsaber
 	case 240:
 		// Parts only option
-		if( nFilter == 1 )
+		if (nFilter == 1)
 			nRoll = Random(15);
 		// Crystals only option
-		else if( nFilter == 2 )
+		else if (nFilter == 2)
 			nRoll = Random(5) + 15;
 		// No color crystal option
-		else if( nFilter == 3 )
+		else if (nFilter == 3)
 			nRoll = Random(18);
 		// All saber upgrades
 		else
 			nRoll = Random(20);
 		// Check the roll to determine subtype
-		if( nRoll < 5 )
+		if (nRoll < 5)
 			return 241; // Emitter
-		if( nRoll < 10 )
+		if (nRoll < 10)
 			return 243; // Energy Cell
-		if( nRoll < 15 )
+		if (nRoll < 15)
 			return 242; // Lens
-		if( nRoll < 18 )
+		if (nRoll < 18)
 			return 244; // Power Crystal
 		return 245; // Color Crystal
 	}
@@ -1553,14 +1528,14 @@ int LOOT_GetColorCrystalNum(int nInput) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetPowerCrystalNum(int nItemLevel) {
 	// Power crystals have 25 variations
-	if( nItemLevel > 25 )
+	if (nItemLevel > 25)
 		nItemLevel = 25;
 	int nRoll = LOOT_D(nItemLevel);	
 	// Replace the Solari Crystal if it's been found before
-	if( nRoll == 21 ) {
-		if( LOOT_GetUniqueFound(244, 21) ) {
+	if (nRoll == 21) {
+		if (LOOT_GetUniqueFound(244, 21)) {
 			nRoll = LOOT_D(nItemLevel - 1);
-			if( nRoll >= 21 )
+			if (nRoll >= 21)
 				nRoll += 1;
 		}
 		else
@@ -1642,12 +1617,12 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 		break;
 	}	
 	// Determine tier based on player level if it isn't known
-	if( nItemTier < 1 || nItemTier > nNumTiers ) {
+	if (nItemTier < 1 || nItemTier > nNumTiers) {
 		// Item level scales to match the total number of items
 		nNumItems = nNumTiers * nItemsPerTier;
-		if( 30 % nNumItems == 0 )
+		if (30 % nNumItems == 0)
 			nItemLevel = (nItemLevel + (30 / nNumItems) - 1) / (30 / nNumItems);
-		else if( nNumItems < 30 )
+		else if (nNumItems < 30)
 			nItemLevel = ((nItemLevel * nNumItems) + 30 - nNumItems) / 30;
 		else
 			nItemLevel = (nItemLevel * nNumItems) / 30;
@@ -1659,43 +1634,43 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 	// Exceptions to pad out tiers with fewer items
 	switch( nItemType ) {
 	case 211: // Ranged - Targeting Scope
-		if( nItemID == 44 )
+		if (nItemID == 44)
 			nItemID = 34;
 		break;
 	case 222: // Melee - Edge
-		if( nItemID == 44 )
+		if (nItemID == 44)
 			nItemID = 32;
 		break;
 	case 223: // Melee - Energy Cell
-		if( nItemID == 44 )
+		if (nItemID == 44)
 			nItemID = 34;
 		break;
 	case 231: // Armor - Overlay
-		if( nItemID == 47 )
+		if (nItemID == 47)
 			nItemID = 36;
-		else if( nItemID == 48 )
+		else if (nItemID == 48)
 			nItemID = 38;
 		break;
 	case 241: // Lightsaber - Emitter
-		if( nItemID == 42 )
+		if (nItemID == 42)
 			nItemID = 31;
-		else if( nItemID == 43 )
+		else if (nItemID == 43)
 			nItemID = 32;
-		else if( nItemID == 44 )
+		else if (nItemID == 44)
 			nItemID = 34;
 		break;
 	case 242: // Lightsaber - Lens
-		if( nItemID == 34 )
+		if (nItemID == 34)
 			nItemID = 24;
-		else if( nItemID == 35 )
+		else if (nItemID == 35)
 			nItemID = 25;
 		break;
 	case 243: // Lightsaber - Energy Cell
-		if( nItemID == 42 )
+		if (nItemID == 42)
 			nItemID = 31;
-		else if( nItemID == 43 )
+		else if (nItemID == 43)
 			nItemID = 33;
-		else if( nItemID == 44 )
+		else if (nItemID == 44)
 			nItemID = 34;
 		break;
 	}
@@ -1719,7 +1694,7 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 int LOOT_GetEquipmentType() {
 	int nRoll;
 	// 5% Chance of rolling Vao Armband if not already found or too early in game
-	if( Random(20) == 0 && !LOOT_IsEarlyGame()&& !LOOT_GetUniqueFound(351, 102) ) {
+	if (Random(20) == 0 && !LOOT_IsEarlyGame()&& !LOOT_GetUniqueFound(351, 102)) {
 		nRoll = 5;
 		LOOT_SetUniqueFound(351, 102, TRUE);
 	}
@@ -1750,26 +1725,26 @@ int LOOT_GetBeltNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Adrenaline Amplifier --> Avanced Adrenaline Amplifier
-			if( nItemLevel >= 5 )
+			if (nItemLevel >= 5)
 				nRoll = 5;
 			else
 				nItemNum = nRoll;
 			break;
 		case 5: // Advanced Adrenaline Amplifier --> Hyper Adrenaline Amplifier
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 2: // Cardio-Regulator --> Systech Cardio-Regulator
-			if( nItemLevel >= 8 )
+			if (nItemLevel >= 8)
 				nRoll = 8;
 			else
 				nItemNum = nRoll;
 			break;
 		case 8: // Systech Cardio-Regulator --> Aratech Cardio-Regulator
-			if( nItemLevel >= 25 )
+			if (nItemLevel >= 25)
 				nRoll = 25;
 			else
 				nItemNum = nRoll;
@@ -1777,12 +1752,12 @@ int LOOT_GetBeltNum(int nItemLevel) {
 
 		case 3: // Stealth Field Generator
 			// No stealth belts on Peragus, to make the one in the security locker matter
-			if( LOOT_IsVeryEarlyGame() ) {
+			if (LOOT_IsVeryEarlyGame()) {
 				nItemNum = Random(2) + 1;
 			}
-			else if( nItemLevel >= 6 ) {
+			else if (nItemLevel >= 6) {
 				// Stealth Field Generator --> Exchange Shadow Caster
-				if( nItemLevel >= 10 && Random(2) == 0 )
+				if (nItemLevel >= 10 && Random(2) == 0)
 					nRoll = 10;
 				// Stealth Field Generator --> Aratech SD Belt
 				else
@@ -1793,7 +1768,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 			break;
 
 		case 4: // Czerka Utility Belt --> Tech Specialist Belt
-			if( nItemLevel >= 24 )
+			if (nItemLevel >= 24)
 				nRoll = 24;
 			else
 				nItemNum = nRoll;
@@ -1801,9 +1776,9 @@ int LOOT_GetBeltNum(int nItemLevel) {
 		
 		case 6: // Aratech SD Belt
 			// No stealth belts on Peragus, to make the one in the security locker matter
-			if( LOOT_IsVeryEarlyGame() ) {
+			if (LOOT_IsVeryEarlyGame()) {
 				nItemNum = Random(4) + 1;
-				if( nItemNum >= 3 )
+				if (nItemNum >= 3)
 					nItemNum += 1;
 			}
 			else {
@@ -1812,9 +1787,9 @@ int LOOT_GetBeltNum(int nItemLevel) {
 			break;
 		
 		case 7: // Strength Enhancer
-			if( nItemLevel >= 15 ) {
+			if (nItemLevel >= 15) {
 				// Strength Enhancer --> GNS Strength Enhancer
-				if( nItemLevel >= 26 && Random(2) == 0 )
+				if (nItemLevel >= 26 && Random(2) == 0)
 					nRoll = 26;
 				// Strength Enhancer --> CNS Strength Enhancer
 				else
@@ -1824,7 +1799,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 				nItemNum = nRoll;
 			break;
 		case 9: // Hyper Adrenaline Amplifier --> Adrenaline Stimulator
-			if( nItemLevel >= 18 )
+			if (nItemLevel >= 18)
 				nRoll = 18;
 			else
 				nItemNum = nRoll;
@@ -1832,11 +1807,11 @@ int LOOT_GetBeltNum(int nItemLevel) {
 		
 		case 10: // Exchange Shadow Caster
 			// No stealth belts on Peragus, to make the one in the security locker matter
-			if( LOOT_IsVeryEarlyGame() ) {
+			if (LOOT_IsVeryEarlyGame()) {
 				nItemNum = Random(7) + 1;
-				if( nItemNum >= 3 )
+				if (nItemNum >= 3)
 					nItemNum += 1;
-				if( nItemNum >= 6 )
+				if (nItemNum >= 6)
 					nItemNum += 1;
 			}
 			else {
@@ -1845,20 +1820,20 @@ int LOOT_GetBeltNum(int nItemLevel) {
 			break;
 		
 		case 14: // Eriadu Stealth Unit --> Defel Mimicker
-			if( nItemLevel >= 22 )
+			if (nItemLevel >= 22)
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
 			break;
 		case 22: // Defel Mimicker --> Aratech Echo Belt
-			if( nItemLevel >= 29 )
+			if (nItemLevel >= 29)
 				nRoll = 29;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 20: // Jal Shey Belt --> Jal Shey Mentor Belt
-			if( nItemLevel >= 30 )
+			if (nItemLevel >= 30)
 				nRoll = 30;
 			else
 				nItemNum = nRoll;
@@ -1866,7 +1841,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 
 		case 27: // *Qel-Droma Belt*
 			// If it was found before, replace with Jal Shey Mentor Belt
-			if( LOOT_GetUniqueFound(311, nRoll) )
+			if (LOOT_GetUniqueFound(311, nRoll))
 				nRoll = 30;
 			else {
 				LOOT_SetUniqueFound(311, 27, TRUE);
@@ -1878,7 +1853,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -1905,54 +1880,54 @@ int LOOT_GetGloveNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 2: // Exchange Casual Gloves --> Exchange Work Gloves
-			if( nItemLevel >= 7 )
+			if (nItemLevel >= 7)
 				nRoll = 7;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 3: // Strength Gauntlets --> Eriadu Strength Amplifier
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
 			break;
 		case 14: // Eriadu Strength Amplifier --> Sith Power Gauntlets
-			if( nItemLevel >= 17 )
+			if (nItemLevel >= 17)
 				nRoll = 17;
 			else
 				nItemNum = nRoll;
 			break;
 		case 17: // Sith Power Gauntlets --> Dominator Gloves
-			if( nItemLevel >= 25 )
+			if (nItemLevel >= 25)
 				nRoll = 25;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 4: // Taris Survival Gloves --> Karakan Gauntlets
-			if( nItemLevel >= 15 )
+			if (nItemLevel >= 15)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 9: // Detonator Gloves --> Bothan Precision Gloves
-			if( nItemLevel >= 16 )
+			if (nItemLevel >= 16)
 				nRoll = 16;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 12: // Jal Shey Perception Gloves --> Jal Shey Meditation Gloves
-			if( nItemLevel >= 22 )
+			if (nItemLevel >= 22)
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 21: // Automation Gloves --> Improved Automation Gloves
-			if( nItemLevel >= 29 )
+			if (nItemLevel >= 29)
 				nRoll = 29;
 			else
 				nItemNum = nRoll;
@@ -1960,9 +1935,9 @@ int LOOT_GetGloveNum(int nItemLevel) {
 
 		case 27: // *Ossluk's Gloves*
 			// If it was found before, replace with a random high level item
-			if( LOOT_GetUniqueFound(321, nRoll) ) {
+			if (LOOT_GetUniqueFound(321, nRoll)) {
 				nRoll = Random(8) + 22;
-				if( nRoll == 27 )
+				if (nRoll == 27)
 					nRoll = 30;
 			}
 			else {
@@ -1975,7 +1950,7 @@ int LOOT_GetGloveNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2003,16 +1978,16 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Neural Band --> Matukai Meditation Band
-			if( nItemLevel >= 23 )
+			if (nItemLevel >= 23)
 				nRoll = 23;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 2: // No Breath Mask on Peragus, to make the one in the dormitory matter
-			if( LOOT_IsVeryEarlyGame() ) {
+			if (LOOT_IsVeryEarlyGame()) {
 				nRoll = LOOT_D(nItemLevel - 1);
-				if( nRoll >= 2 )
+				if (nRoll >= 2)
 					nRoll += 1;
 			}
 			else {
@@ -2021,41 +1996,41 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 			break;
 
 		case 3: // Rakatan Band --> Meditation Band
-			if( nItemLevel >= 12 )
+			if (nItemLevel >= 12)
 				nRoll = 12;
 			else
 				nItemNum = nRoll;
 			break;
 		case 12: // Meditation Band --> Matukai Meditation Band
-			if( nItemLevel >= 23 )
+			if (nItemLevel >= 23)
 				nRoll = 23;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 5: // Bothan Perception Visor --> Bothan Sensory Visor
-			if( nItemLevel >= 13 )
+			if (nItemLevel >= 13)
 				nRoll = 13;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 6: // Sonic Nullifiers --> Absorbtion Visor
-			if( nItemLevel >= 29 )
+			if (nItemLevel >= 29)
 				nRoll = 29;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 9: // Shielding Visor --> Enhanced Shielding Visor
-			if( nItemLevel >= 27 )
+			if (nItemLevel >= 27)
 				nRoll = 27;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 10: // Spacer's Sensor --> Combat Sensor
-			if( nItemLevel >= 15 )
+			if (nItemLevel >= 15)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
@@ -2063,14 +2038,14 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 
 		case 25: // *Circlet of Saresh*
 			// If it was found before, replace it
-			if( LOOT_GetUniqueFound(331, 25) ) {
+			if (LOOT_GetUniqueFound(331, 25)) {
 				// Bindo's Band if that hasn't been found
-				if( !LOOT_GetUniqueFound(331, 26) ) {
+				if (!LOOT_GetUniqueFound(331, 26)) {
 					LOOT_SetUniqueFound(331, 26, TRUE);
 					nItemNum = 26;
 				}
 				// Matukai Meditation Band
-				else if( Random(2) == 0 )
+				else if (Random(2) == 0)
 					nRoll = 23;
 				// Force Focusing Visor
 				else
@@ -2084,14 +2059,14 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 
 		case 26: // *Bindo's Band*
 			// If it was found before, replace it
-			if( LOOT_GetUniqueFound(331, 26) ) {
+			if (LOOT_GetUniqueFound(331, 26)) {
 				// Circlet of Saresh if that hasn't been found
-				if( !LOOT_GetUniqueFound(331, 25) ) {
+				if (!LOOT_GetUniqueFound(331, 25)) {
 					LOOT_SetUniqueFound(331, 25, TRUE);
 					nItemNum = 25;
 				}
 				// Matukai Meditation Band
-				else if( Random(2) == 0 )
+				else if (Random(2) == 0)
 					nRoll = 23;
 				// Force Focusing Visor
 				else
@@ -2107,7 +2082,7 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2126,9 +2101,9 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 	3              51-75
 	4              76-100
 
-	Item level increases the range of possible values rolled, from 1-11 at litem
-	evel 1 to 1-100 at item level 30. Consequentially, implant tiers become
-	available at as item level increases.
+	Item level increases the range of possible values rolled, from 1-11 at item
+	level 1 to 1-100 at item level 30. Consequentially, implant tiers become
+	available as item level increases.
 	
 	Item Level    Available Implant Tiers
 	----------------------------------------------
@@ -2141,11 +2116,11 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetImplantTier(int nItemLevel) {
 	int nRoll = Random(3 * nItemLevel + 10);
-	if( nRoll >= 75 )
+	if (nRoll >= 75)
 		return 4;
-	if( nRoll >= 50 )
+	if (nRoll >= 50)
 		return 3;
-	if( nRoll >= 25 )
+	if (nRoll >= 25)
 		return 2;
 	return 1;
 }
@@ -2182,7 +2157,7 @@ int LOOT_GetImplantNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetArmorType() {
 	// No Jedi robes on Peragus
-	if(  LOOT_IsVeryEarlyGame() )
+	if ( LOOT_IsVeryEarlyGame())
 		return 400 + 10 * (Random(3) + 1);
 	return 400 + 10 * (Random(4) + 1);
 }
@@ -2207,26 +2182,26 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 	int nItemNum = 0;
 	
 	// Replacement table for if a better version of what we rolled is available
-	if( nRoll <= 3 && nItemLevel > 5 ) // Light Combat Suit, Combat Suit, & Heavy Combat Suit
+	if (nRoll <= 3 && nItemLevel > 5) // Light Combat Suit, Combat Suit, & Heavy Combat Suit
 		nRoll = Random(nItemLevel - 4) + 5;
 	do {
 		switch( nRoll ) {
 		case 4: // Mandalorian Combat Suit --> Mandalorian Heavy Suit
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 10: // Zabrak Battle Armor --> Zabrak Field Armor
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 13: // Reinforced Fiber Mesh --> Zabrak Field Armor
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
@@ -2234,7 +2209,7 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 
 		case 15: // *Ulic Qel-Droma's Mesh Suit*
 			// If it was found before, replace with a random high level item
-			if( LOOT_GetUniqueFound(411, 15) )
+			if (LOOT_GetUniqueFound(411, 15))
 				nRoll = 14 - Random(6);
 			else {
 				LOOT_SetUniqueFound(411, 15, TRUE);
@@ -2246,7 +2221,7 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2270,26 +2245,26 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 	int nItemNum = 0;
 	
 	// Replacement table for if a better version of what we rolled is available
-	if( nRoll <= 3 && nItemLevel > 5 ) // Military Suit, Light Battle Armor, & Echani Battle Armor
+	if (nRoll <= 3 && nItemLevel > 5) // Military Suit, Light Battle Armor, & Echani Battle Armor
 		nRoll = Random(nItemLevel - 4) + 5;
 	do {
 		switch( nRoll ) {
 		case 4: // Cinnagar War Suit --> Heavy Cinnagar War Suit
-			if( nItemLevel >= 12 )
+			if (nItemLevel >= 12)
 				nRoll = 12;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 6: // Bronzium Light Battle Armor --> Powered Light Battle Armor
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 7: // Verpine Fiber Mesh --> Exar Kun's Light Battle Suit
-			if( nItemLevel >= 11 )
+			if (nItemLevel >= 11)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
@@ -2297,7 +2272,7 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 		case 11: // *Exar Kun's Light Battle Suit*
 			// Replace with Verpine Fiber Ultramesh based on item level OR
 			// if it was found before
-			if( nItemLevel >= 13 || LOOT_GetUniqueFound(421, 11) )
+			if (nItemLevel >= 13 || LOOT_GetUniqueFound(421, 11))
 				nRoll = 13;
 			else {
 				LOOT_SetUniqueFound(421, 11, TRUE);
@@ -2306,7 +2281,7 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 			break;
 
 		case 8: // Krath Heavy Armor --> Krath Holy Battle Suit
-			if( nItemLevel >= 10 )
+			if (nItemLevel >= 10)
 				nRoll = 10;
 			else
 				nItemNum = nRoll;
@@ -2314,7 +2289,7 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 
 		case 15: // *Jamoh Hogra's Battle Armor*
 			// If it was found before, replace with Powered Light Batle Armor
-			if( LOOT_GetUniqueFound(421, 15) )
+			if (LOOT_GetUniqueFound(421, 15))
 				nRoll = 9;
 			else {
 				LOOT_SetUniqueFound(421, 15, TRUE);
@@ -2326,7 +2301,7 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2348,11 +2323,11 @@ int LOOT_GetHeavyArmorNum(int nItemLevel) {
 	int nRoll = LOOT_D((nItemLevel + 1) / 2);
 	
 	// Replacement table for if a better version of what we rolled is available
-	if( nRoll <= 2 && nItemLevel > 5 )
+	if (nRoll <= 2 && nItemLevel > 5)
 		nRoll = Random(nItemLevel - 2) + 3; // Battle Armor & Heavy Battle Armor
-	if( nRoll >= 3 && nRoll <= 4 && nItemLevel >= 7 )
+	if (nRoll >= 3 && nRoll <= 4 && nItemLevel >= 7)
 		nRoll = Random(nItemLevel - 4) + 5; // Echani Heavy Armor & Durasteel Heavy Armor
-	if( nRoll == 5 && nItemLevel >= 11 )
+	if (nRoll == 5 && nItemLevel >= 11)
 		nRoll = 11; // Powered Battle Armor --> Corellian Powersuit
 
 	return nRoll;
@@ -2372,7 +2347,7 @@ int LOOT_GetHeavyArmorNum(int nItemLevel) {
 	JC 2021-01-03                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetRobeNum(int nItemLevel) {
-	if( nItemLevel < 1 )
+	if (nItemLevel < 1)
 		nItemLevel = 1;
 	// Robes have 30 variations
 	int nRoll = LOOT_D(nItemLevel);
@@ -2387,47 +2362,47 @@ int LOOT_GetRobeNum(int nItemLevel) {
 		case 1: // No clothing ever
 			nRoll = 2;
 		case 2: // Padawan --> Jedi
-			if( nItemLevel >= 8 )
+			if (nItemLevel >= 8)
 				nRoll = 8;
 			else
 				nItemNum = nRoll;
 			break;
 		case 8: // Jedi --> Jedi Knight
-			if( nItemLevel >= 13 )
+			if (nItemLevel >= 13)
 				nRoll = 13;
 			else
 				nItemNum = nRoll;
 			break;
 		case 13: // Jedi Knight --> Jedi Master
-			if( nItemLevel >= 17 )
+			if (nItemLevel >= 17)
 				nRoll = 17;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 3: // Dark Padawan --> Dark Jedi
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 		case 9: // Dark Jedi --> Dark Jedi Knight
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
 			break;
 		case 14: // Dark Jedi Knight --> Dark Jedi Master
-			if( nItemLevel >= 18 )
+			if (nItemLevel >= 18)
 				nRoll = 18;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 4: // Baran Do Novice
-			if( nItemLevel >= 10 ) {
+			if (nItemLevel >= 10) {
 				// Baran Do Novice --> Baran Do Sage
-				if( nItemLevel >= 19 )
+				if (nItemLevel >= 19)
 					nRoll = 19;
 				// Baran Do Novice --> Baran Do Advisor
 				else
@@ -2438,27 +2413,27 @@ int LOOT_GetRobeNum(int nItemLevel) {
 			break;
 
 		case 5: // Matukai Apprentice --> Matukai Adept
-			if( nItemLevel >= 15 )
+			if (nItemLevel >= 15)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 6: // Zeison Sha Initiate --> Zeison Sha Warrior
-			if( nItemLevel >= 16 )
+			if (nItemLevel >= 16)
 				nRoll = 16;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 7: // Jal Shey Neophyte --> Jal Shey Advisor
-			if( nItemLevel >= 11 )
+			if (nItemLevel >= 11)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
 			break;
 		case 11: // Jal Shey Advisor --> Jal Shey Mentor
-			if( nItemLevel >= 20 )
+			if (nItemLevel >= 20)
 				nRoll = 20;
 			else
 				nItemNum = nRoll;
@@ -2468,14 +2443,14 @@ int LOOT_GetRobeNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 	
 	// If we rolled a unique item, we have to check if we found it before
-	if( nItemNum >= 23 ) {
+	if (nItemNum >= 23) {
 		nGlobal = LOOT_GetUniqueGlobalState(441);
 		// If we found it before, replace it
-		if( nGlobal >> LOOT_UniqueItemID(441, nItemNum) ) {
-			if( nGlobal == 255 )
+		if (nGlobal >> LOOT_UniqueItemID(441, nItemNum)) {
+			if (nGlobal == 255)
 				nItemNum = 0;
 			else {
 				i = nRoll - 1;
@@ -2483,8 +2458,8 @@ int LOOT_GetRobeNum(int nItemLevel) {
 				nItemNum = 0;
 				// Start with numbers less than what we rolled and look for a
 				// unique item we haven't found yet
-				while( i >= 23 ) {
-					if( !(nGlobal >> LOOT_UniqueItemID(441, i)) ) {
+				while (i >= 23) {
+					if (!(nGlobal >> LOOT_UniqueItemID(441, i))) {
 						nItemNum = i;
 						i = 0;
 					}
@@ -2492,8 +2467,8 @@ int LOOT_GetRobeNum(int nItemLevel) {
 						--i;
 				}
 				// If none were found, increase the number until we find one
-				while( i > 0 && j <= 30 ) {
-					if( !(nGlobal >> LOOT_UniqueItemID(441, j)) ) {
+				while (i > 0 && j <= 30) {
+					if (!(nGlobal >> LOOT_UniqueItemID(441, j))) {
 						nItemNum = j;
 						i = 0;
 					}
@@ -2503,7 +2478,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 			}
 			// If all unique items have been found, roll for a non-unique item
 			// (outputs a value of 15-22)
-			if( nItemNum < 23 )
+			if (nItemNum < 23)
 				nItemNum = 22 - Random(8);
 			// Otherwise, set that whatever we got was found
 			else
@@ -2571,34 +2546,34 @@ int LOOT_GetDroidInterfaceNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Droid Optimized Interface --> Droid Lockout Bypass
-			if( nItemLevel >= 4 )
+			if (nItemLevel >= 4)
 				nRoll = 4;
 			else
 				nItemNum = nRoll;
 				break;
 		case 4: // Droid Lockout Bypass --> Droid Exchange Interface
-			if( nItemLevel >= 10 )
+			if (nItemLevel >= 10)
 				nRoll = 10;
 			else
 				nItemNum = nRoll;
 				break;
 
 		case 3: // Droid Machine Interface --> Droid Scavenger Upgrade
-			if( nItemLevel >= 13 )
+			if (nItemLevel >= 13)
 				nRoll = 13;
 			else
 				nItemNum = nRoll;
 				break;
 
 		case 5: // Droid Parabolic Guides --> Droid Agility Upgrade
-			if( nItemLevel >= 8 )
+			if (nItemLevel >= 8)
 				nRoll = 8;
 			else
 				nItemNum = nRoll;
 				break;
 
 		case 7: // Droid Durability Upgrade --> Droid Scavenger Upgrade
-			if( nItemLevel >= 13 )
+			if (nItemLevel >= 13)
 				nRoll = 13;
 			else
 				nItemNum = nRoll;
@@ -2607,7 +2582,7 @@ int LOOT_GetDroidInterfaceNum(int nItemLevel) {
 		default:
 			nItemNum = nRoll;
 		}
-	} while( nItemNum <= 0);
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2632,27 +2607,27 @@ int LOOT_GetDroidUtilityNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Droid Motion Tracker --> Droid Perception Sensors
-			if( nItemLevel >= 8 )
+			if (nItemLevel >= 8)
 				nRoll = 8;
 			else
 				nItemNum = nRoll;
 			break;
 		
 		case 2: // Droid Upgrade Slot isn't needed after level 7
-			if( nItemLevel >= 7 ) {
+			if (nItemLevel >= 7) {
 				nRoll = Random(nItemLevel - 1) + 1;
-				if( nRoll == 2 )
+				if (nRoll == 2)
 					nRoll = nItemLevel;
 			}
 			else
 				nItemNum = nRoll;
 			break;
 		case 4: // Droid Advanced Upgrade Slot isn't needed after level 13
-			if( nItemLevel >= 13 ) {
+			if (nItemLevel >= 13) {
 				nRoll = Random(nItemLevel - 2) + 1;
-				if( nRoll == 2 )
+				if (nRoll == 2)
 					nRoll = nItemLevel - 1;
-				else if( nRoll == 4 )
+				else if (nRoll == 4)
 					nRoll = nItemLevel;
 			}
 			else
@@ -2660,7 +2635,7 @@ int LOOT_GetDroidUtilityNum(int nItemLevel) {
 			break;
 
 		case 10: // Droid Warfare Upgrade --> Droid Battle Upgrade
-			if( nItemLevel >= 11 )
+			if (nItemLevel >= 11)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
@@ -2670,7 +2645,7 @@ int LOOT_GetDroidUtilityNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2692,20 +2667,20 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 	int nItemNum = 0;
 	
 	// Reroll 14 & 15 for variety since the last three are all Energized Armor
-	if( nRoll == 14 || nRoll == 15 ) {
+	if (nRoll == 14 || nRoll == 15) {
 		nRoll = 13 - Random(10);
 	}
 	
 	// Modular Plating III replaced at higher levels
-	if( nRoll == 7 && nItemLevel >= 14 )
+	if (nRoll == 7 && nItemLevel >= 14)
 		nRoll = Random(nItemLevel - 10) + 8;
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
 		switch( nRoll ) {
 		case 1: // Impact Armor I --> Impact Armor II
-			if( nItemLevel >= 4 ) {
-				if( nItemLevel >= 7 || Random(2) == 0 )
+			if (nItemLevel >= 4) {
+				if (nItemLevel >= 7 || Random(2) == 0)
 					nRoll = 3;
 				else
 					nItemNum = nRoll;
@@ -2714,8 +2689,8 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 				nItemNum = nRoll;
 			break;
 		case 3: // Impact Armor II --> Impact Armor III
-			if( nItemLevel >= 5 ) {
-				if( nItemLevel >= 13 || Random(2) == 0 )
+			if (nItemLevel >= 5) {
+				if (nItemLevel >= 13 || Random(2) == 0)
 					nRoll = 5;
 				else
 					nItemNum = nRoll;
@@ -2724,15 +2699,15 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 				nItemNum = nRoll;
 			break;
 		case 5: // Impact Armor III --> Modular Plating II
-			if( nItemLevel >= 10 && nItemLevel < 13 )
+			if (nItemLevel >= 10 && nItemLevel < 13)
 				nRoll = 6;
 			else
 				nItemNum = nRoll;
 			break;
 		case 2: // Modular Plating I --> Modular Plating II
-			if( nRoll != 6 ) { // if we didn't fall through from case 5
-				if( nItemLevel >= 6 ) {
-					if( nItemLevel >= 7 || Random(2) == 1 )
+			if (nRoll != 6) { // if we didn't fall through from case 5
+				if (nItemLevel >= 6) {
+					if (nItemLevel >= 7 || Random(2) == 1)
 						nRoll = 6;
 					else
 						nItemNum = nRoll;
@@ -2744,8 +2719,8 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 				nItemNum = nRoll;
 			break;
 		case 6: // Modular Plating II --> Modular Plating III
-			if( nItemLevel >= 7 ) {
-				if( nItemLevel >= 13 || Random(2) == 0 )
+			if (nItemLevel >= 7) {
+				if (nItemLevel >= 13 || Random(2) == 0)
 					nRoll = 7;
 				else
 					nItemNum = nRoll;
@@ -2755,21 +2730,21 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 			break;
 
 		case 9: // Dura Plating I --> Dura Plating II
-			if( nItemLevel >= 20 )
+			if (nItemLevel >= 20)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 13: // Energized Armor I --> Energized Armor II
-			if( nItemLevel >= 26 )
+			if (nItemLevel >= 26)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
 			break;
 		
 		case 14: // Energized Armor II --> Energized Armor III
-			if( nItemLevel >= 28 )
+			if (nItemLevel >= 28)
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
@@ -2779,7 +2754,7 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2810,9 +2785,9 @@ int LOOT_GetDroidShieldSubtype() {
 	JC 2019-07-31                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetDroidShieldTier(int nItemLevel) {
-	if( nItemLevel >= 13 )
+	if (nItemLevel >= 13)
 		return 3;
-	if( nItemLevel >= 7 )
+	if (nItemLevel >= 7)
 		return 2;
 	return 1;
 }
@@ -2845,7 +2820,7 @@ int LOOT_GetDroidShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 		nItemType = 540 + Random(2) + 1;
 	}
 	// If the item tier isn't known, randomly generate it
-	if( nItemTier < 1 || nItemTier > 3 ) {
+	if (nItemTier < 1 || nItemTier > 3) {
 		nItemTier = LOOT_GetDroidShieldTier(nItemLevel);
 	}
 
@@ -2891,10 +2866,10 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 	int nItemNum = 0;
 	
 	// Replace 14 for variety, since there are three Ion Blasts
-	if( nRoll == 14 ) {
-		if( nItemLevel < 15 )
+	if (nRoll == 14) {
+		if (nItemLevel < 15)
 			nRoll = Random(13) + 1; // Reroll
-		else if( nItemLevel >= 15 )
+		else if (nItemLevel >= 15)
 			nRoll = 15; // Ion Blast Mark III --> Multi-Spectral Emitter
 	}
 	
@@ -2902,48 +2877,48 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 	do {
 		switch( nRoll ) {
 		case 1: // Neural Pacifier --> Neural Scrambler
-			if( nItemLevel >= 5 )
+			if (nItemLevel >= 5)
 				nRoll = 5;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 3: // Flame Thrower --> Molten Cannon
-			if( nItemLevel >= 7 )
+			if (nItemLevel >= 7)
 				nRoll = 7;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 4: // Toxin Emitter --> Bio-Assault Spray
-			if( nItemLevel >= 10 )
+			if (nItemLevel >= 10)
 				nRoll = 10;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 6: // Ion Striker --> Plasma Thrower
-			if( nItemLevel >= 9 )
+			if (nItemLevel >= 9)
 				nRoll = 9;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 8: // Carbonite Projector --> Carbonite Emitter
-			if( nItemLevel >= 11 )
+			if (nItemLevel >= 11)
 				nRoll = 11;
 			else
 				nItemNum = nRoll;
 			break;
 
 		case 12: // Ion Blast Mark I --> Ion Blast Mark II
-			if( nItemLevel >= 13 )
+			if (nItemLevel >= 13)
 				nRoll = 13;
 			else
 				nItemNum = nRoll;
 			break;
 		case 13: // Ion Blast Mark II --> Ion Blast Mark III
-			if( nItemLevel >= 14 )
+			if (nItemLevel >= 14)
 				nRoll = 14;
 			else
 				nItemNum = nRoll;
@@ -2953,7 +2928,7 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 			nItemNum = nRoll;
 			break;
 		}
-	} while( nItemNum <= 0 );
+	} while (nItemNum <= 0);
 
 	return nItemNum;
 }
@@ -2973,10 +2948,10 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 int GetDisposableType() {
 	int nRange;
 	// Limited selection early on (no skill items or grenades)
-	if( LOOT_IsVeryEarlyGame() )
+	if (LOOT_IsVeryEarlyGame())
 		nRange = 6;
 	// No rockets if no Mira
-	else if( !IsAvailableCreature(NPC_MIRA) )
+	else if (!IsAvailableCreature(NPC_MIRA))
 		nRange = 8;
 	// All access
 	else
@@ -3012,7 +2987,13 @@ int GetDisposableSubtype(int nItemLevel, int nItemType) {
 	return nItemType + 1;
 }
 
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_GetComponentChemicalSubtype()
 
+	Generates subtype for components/chemicals.
+
+	JC 2026-12-12                                                             */
+////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetComponentChemicalSubtype() {
 	return 920 + Random(2) + 1;
 }
@@ -3046,11 +3027,11 @@ int LOOT_GetShieldSubtype() {
 	JC 2019-07-31                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetShieldTier(int nItemLevel) {
-	if( nItemLevel >= 23 )
+	if (nItemLevel >= 23)
 		return 4;
-	if( nItemLevel >= 19 )
+	if (nItemLevel >= 19)
 		return 3;
-	if( nItemLevel >= 7 )
+	if (nItemLevel >= 7)
 		return 2;
 	return 1;
 }
@@ -3087,7 +3068,7 @@ int LOOT_GetShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 		nItemType = LOOT_GetShieldSubtype();
 	}
 	// If the item tier isn't known, randomly generate it
-	if( nItemTier < 1 || nItemTier > 4 ) {
+	if (nItemTier < 1 || nItemTier > 4) {
 		nItemTier = LOOT_GetShieldTier(nItemLevel);
 	}
 	switch( nItemType ) {
@@ -3151,21 +3132,29 @@ int LOOT_GetShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetShieldQuantity(int nItemLevel, int nItemType, int nItemTier) {
 	// If the item tier isn't known, randomly generate it
-	if( nItemTier < 1 && nItemTier > 4 )
+	if (nItemTier < 1 && nItemTier > 4)
 		nItemTier = LOOT_GetShieldTier(nItemLevel);
 	// Enviro
-	if( nItemType == 932 && nItemTier == 3 )
+	if (nItemType == 932 && nItemTier == 3)
 		return Random(2) + 1;
 	// Melee
-	if( nItemType == 933 ) {
-		if( nItemTier == 3 )
+	if (nItemType == 933) {
+		if (nItemTier == 3)
 			return Random(2) + 1;
-		if( nItemTier == 4 )
+		if (nItemTier == 4)
 			return Random(3) + 1;
 	}
 	return 1; // default to 1
 }
 
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_GetMedicalSubtype()
+
+	Generates subtype for medical items.
+
+	JC 2026-12-12                                                             */
+////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetMedicalSubtype() {
 	return 940 + Random(2) + 1;
 }
@@ -3180,9 +3169,9 @@ int LOOT_GetMedicalSubtype() {
 	JC 2019-08-02                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetMedpacTier(int nItemLevel) {
-	if( nItemLevel < 9 )
+	if (nItemLevel < 9)
 		return 1;
-	if( nItemLevel < 16 )
+	if (nItemLevel < 16)
 		return 2;
 	return 3;
 }
@@ -3207,9 +3196,9 @@ int LOOT_GetMedpacTier(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetStimSubtype(int nFilter) {
 	int nRange;
-	if( nFilter == 2 )
+	if (nFilter == 2)
 		nRange = 3; // Stats
-	else if( nFilter == 1 )
+	else if (nFilter == 1)
 		nRange = 4; // Drugs
 	else
 		nRange = 5; // Any
@@ -3230,9 +3219,9 @@ int LOOT_GetStimSubtype(int nFilter) {
 	JC 2019-08-02                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetStimTier(int nItemLevel) {
-	if( nItemLevel < 12 )
+	if (nItemLevel < 12)
 		return 1;
-	if( nItemLevel < 22 )
+	if (nItemLevel < 22)
 		return 2;
 	return 3;
 }
@@ -3254,27 +3243,27 @@ int LOOT_GetStimTier(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetStimNum(int nItemLevel, int nItemType, int nItemTier) {
 	// If the item type isn't known, randomly generate it
-	if( !(nItemType >= 951 && nItemType <= 953) && nItemType != 955 )
+	if (!(nItemType >= 951 && nItemType <= 953) && nItemType != 955)
 		nItemType = LOOT_GetStimSubtype(1);
 	// If the tier isn't known, randomly generate it
-	if( nItemTier < 1 || nItemTier > 3 )
+	if (nItemTier < 1 || nItemTier > 3)
 		nItemTier = LOOT_GetStimTier(nItemLevel);	
 	// Stat stimulants are weird
 	// STR
-	if( nItemType == 951 ) {
-		if( nItemTier == 1 )
+	if (nItemType == 951) {
+		if (nItemTier == 1)
 			return 3;
 		return 6;
 	}
 	// DEX
-	else if( nItemType == 952 ) {
-		if( nItemTier == 1 )
+	else if (nItemType == 952) {
+		if (nItemTier == 1)
 			return 2;
 		return 5;
 	}
 	// CON
-	else if( nItemType == 953 ) {
-		if( nItemTier == 1 )
+	else if (nItemType == 953) {
+		if (nItemTier == 1)
 			return 1;
 		return 4;
 	}
@@ -3317,7 +3306,7 @@ int LOOT_GetStimNum(int nItemLevel, int nItemType, int nItemTier) {
 int LOOT_GetGrenadeSubtype(int nItemLevel) {
 	int nRoll = Random(20);	
 	// Level 1-3
-	if( nItemLevel < 4 ) {
+	if (nItemLevel < 4) {
 		switch( nRoll ) {
 		case 0:
 			return 978; // Sonic
@@ -3333,7 +3322,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 		}
 	}
 	// Level 4-6
-	else if( nItemLevel < 7 ) {
+	else if (nItemLevel < 7) {
 		switch( nRoll ) {
 		case 0:
 			return 978; // Sonic
@@ -3352,7 +3341,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 		}
 	}
 	// Level 7-10
-	else if( nItemLevel < 11 ) {
+	else if (nItemLevel < 11) {
 		switch( nRoll ) {
 		case 0:
 		case 1:
@@ -3379,7 +3368,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 		}
 	}
 	// Level 11-14
-	else if( nItemLevel < 15 ) {
+	else if (nItemLevel < 15) {
 		switch( nRoll ) {
 		case 0:
 		case 1:
@@ -3458,7 +3447,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetGrenadeQuantity(int nItemLevel, int nItemType) {
 	// If the item type isn't known, randomly generate it
-	if( nItemType < 971 && nItemType > 979 )
+	if (nItemType < 971 && nItemType > 979)
 		nItemType = LOOT_GetGrenadeSubtype(nItemLevel);
 	switch( nItemType ) {
 	case 971: // Adhesive
@@ -3468,15 +3457,15 @@ int LOOT_GetGrenadeQuantity(int nItemLevel, int nItemType) {
 	case 976: // Ion
 	case 977: // Poison
 	case 978: // Sonic
-		if( nItemLevel >= 7 )
+		if (nItemLevel >= 7)
 			return Random(2) + 1;
 		break;
 	case 979: // Frag
-		if( nItemLevel < 7 )
+		if (nItemLevel < 7)
 			return Random(2) + 1;
-		if( nItemLevel < 11 )
+		if (nItemLevel < 11)
 			return Random(3) + 1;
-		if( nItemLevel < 15 )
+		if (nItemLevel < 15)
 			return Random(4) + 1;
 		return Random(2) + Random(2) + 2;
 	}
@@ -3504,7 +3493,7 @@ int LOOT_GetSkillSubtype() {
 	JC 2019-08-01                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSecuritySpikeTier(int nItemLevel) {
-	if( (nItemLevel + Random(10) + 1) % 10 < 2 )
+	if ((nItemLevel + Random(10) + 1) % 10 < 2)
 		return 1;
 	return 2;
 }
@@ -3523,7 +3512,7 @@ int LOOT_GetSecuritySpikeTier(int nItemLevel) {
 int LOOT_GetRocketNum(int nItemLevel) {
 	// AOE rockets are only available at higher levels
 	int nRange;
-	if( nItemLevel < 10 )
+	if (nItemLevel < 10)
 		nRange = 4;
 	else nRange = 8;
 	// Roll for rocket type
@@ -3555,12 +3544,12 @@ int LOOT_GetRocketNum(int nItemLevel) {
 		break;
 	}
 	// Replacement table for if a better version of what we rolled is available
-	if( nItemLevel >= 10 ) {
-		if( nItemNum == 2 ) // Tranquilizer Dart --> Paralysis Dart
+	if (nItemLevel >= 10) {
+		if (nItemNum == 2) // Tranquilizer Dart --> Paralysis Dart
 			nItemNum = 9;
-		else if( nItemNum == 6 ) // Poison Dart --> Kyber Dart
+		else if (nItemNum == 6) // Poison Dart --> Kyber Dart
 			nItemNum = 4;
-		else if( nItemNum == 8 ) // Piercing Dart --> Buster Rocket
+		else if (nItemNum == 8) // Piercing Dart --> Buster Rocket
 			nItemNum = 3;
 	}
 	return nItemNum;
@@ -3583,11 +3572,11 @@ int LOOT_GetRocketNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetDisposableLateGame(int nItemLevel) {
 	int nRoll = Random(100);
-	if( nRoll < 15 )
+	if (nRoll < 15)
 		return LOOT_GetStimSubtype(1); // Drugs only
-	if( nRoll < 30 )
+	if (nRoll < 30)
 		return LOOT_GetShieldSubtype();
-	if( nRoll < 60 )
+	if (nRoll < 60)
 		return LOOT_GetGrenadeSubtype(nItemLevel);
 	return 941; // Medpac
 }
@@ -3669,18 +3658,18 @@ string GetTreasureSpecific(int nItemLevel, int nItemType) {
 	int subtype = nItemType;
 	// SendMessageToPC(GetFirstPC(), "Treasure Specific (" + IntToString(nItemLevel) + ", " + IntToString(nItemType) + ")");
 	// Cap the item level to avoid incidents
-	if( nItemLevel > 30 )
+	if (nItemLevel > 30)
 		nItemLevel = 30;
 	// Determine item type if not known
-	if( nItemType < 100 ) {
+	if (nItemType < 100) {
 		nItemType = LOOT_GetSpecificClass(nItemLevel);
 		class = nItemType;
 	}
-	if( (nItemType % 100) < 10 ) {
+	if ((nItemType % 100) < 10) {
 		nItemType = LOOT_GetSpecificType(nItemLevel, nItemType);
 		type = nItemType;
 	}
-	if( nItemType % 10 < 1 ) {
+	if (nItemType % 10 < 1) {
 		nItemType = LOOT_GetSpecificSubtype(nItemLevel, nItemType);
 		subtype = nItemType;
 	}
@@ -3706,10 +3695,10 @@ string GetTreasureSpecific(int nItemLevel, int nItemType) {
 ////////////////////////////////////////////////////////////////////////////////
 string GetBundlePrefix(int nItemLevel, int nItemType) {
 	// Limited selection late in the game
-	if( LOOT_IsLateGame() )
+	if (LOOT_IsLateGame())
 		nItemType = LOOT_GetDisposableLateGame(nItemLevel);
 	// Legacy support to filter out scrubbed rocket IDs, just in case
-	if( nItemType >= 992 && nItemType <= 995 )
+	if (nItemType >= 992 && nItemType <= 995)
 		nItemType = 991;
 
 	string sTemplate = "";
@@ -3831,7 +3820,7 @@ string GetBundlePrefix(int nItemLevel, int nItemType) {
 	
 	// If we don't have a template string yet, add the item prefix and number to
 	// get our template.
-	if( sTemplate == "" )
+	if (sTemplate == "")
 		sTemplate = sPrefix + LOOT_Suffix(nItemNum);
 
 	return sTemplate + SWTR_GetQuantity(nItemQuantity);
@@ -3853,16 +3842,16 @@ string GetTreasureBundle(int nItemLevel, int nItemType) {
 	int subtype = nItemType;
 	// SendMessageToPC(GetFirstPC(), "Treasure Bundle (" + IntToString(nItemLevel) + ", " + IntToString(nItemType) + ")");
 	// Cap the item level to avoid incidents
-	if( nItemLevel > 30 )
+	if (nItemLevel > 30)
 		nItemLevel = 30;
 	// Limited selection late in the game
-	if( LOOT_IsLateGame() )
+	if (LOOT_IsLateGame())
 		nItemType = LOOT_GetDisposableLateGame(nItemLevel);
 	if( (nItemType % 100) < 10) {
 		nItemType = GetDisposableType();
 		type = nItemType;
 	}
-	if( nItemType % 10 < 1 ) {
+	if (nItemType % 10 < 1) {
 		nItemType = GetDisposableSubtype(nItemLevel, nItemType);
 		subtype = nItemType;
 	}
@@ -3924,11 +3913,11 @@ void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType
 	string sItem;
 	int i;
 	int j;		
-	if( !GetLocalBoolean(oContainer, 57) ) {
+	if (!GetLocalBoolean(oContainer, 57)) {
 		SetLocalBoolean(OBJECT_SELF, 57, TRUE);		
 		// Item level is based on the player's current level
 		nItemLevel = nPCLevel + Random(6) - 4;
-		if( nItemLevel < 1 )
+		if (nItemLevel < 1)
 			nItemLevel = 1;
 		// Loop for all items
 		for( i = 1; i <= numberOfItems; ++i ) {
@@ -3936,7 +3925,7 @@ void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType
 			nItemQuantity = 1; // default to 1
 			// Parse the treasure blob to separate the template and quantity
 			j = FindSubString(sItem, "[");
-			if( j >= 0 ) {
+			if (j >= 0) {
 				nItemQuantity = StringToInt(GetSubString(sItem, j + 1, 4));
 				sItem = GetSubString(sItem, 0, j);
 			}			
@@ -3959,7 +3948,7 @@ void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 	int nPCLevel = GetGlobalNumber("G_PC_LEVEL");
-	if( nPCLevel == 1 )
+	if (nPCLevel == 1)
 		nPCLevel = 2; // Increases variety of items found at level 1
 	int nRoll;
 	string sItem;
@@ -3968,22 +3957,22 @@ void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 	int nAlignment;
 	int i;
 	int j;		
-	if( !GetLocalBoolean(oContainer, 57) ) {
+	if (!GetLocalBoolean(oContainer, 57)) {
 		SetLocalBoolean(OBJECT_SELF, 57, TRUE);
 		for( i = 1; i <= numberOfItems; ++i ) {
 			// Item level is based on the player's current level
 			nItemLevel = nPCLevel + Random(8) - 5;
-			if( nItemLevel < 1 )
+			if (nItemLevel < 1)
 				nItemLevel = 1;		
 			// Random number determines chance of getting a rare or disposable
 			// item
 			nRoll = Random(95) + GetGlobalNumber("000_RareItemChance");
-			if( nItemType > 0 && nItemType < 900 && nRoll < 91 )
+			if (nItemType > 0 && nItemType < 900 && nRoll < 91)
 				nRoll = 95;
 			
 			// Determine item template & quantity
 			nItemQuantity = 1;
-			if( nRoll > 100 ) {
+			if (nRoll > 100) {
 				// We found a rare item!
 				sItem = GetTreasureRare(nItemLevel, nItemType);
 				// Reset the probability for next time
@@ -3994,7 +3983,7 @@ void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 				// Increase the chance of getting one next time
 				IncrementGlobalNumber("000_RareItemChance", 3);
 				// We rolled a normal item, or item type was specified
-				if( nRoll > 85 || (nItemType > 0 && nItemType < 900) )
+				if (nRoll > 85 || (nItemType > 0 && nItemType < 900))
 					sItem = GetTreasureNormal(nItemLevel, nItemType);
 				// Otherwise, we rolled a disposable item
 				else
@@ -4002,7 +3991,7 @@ void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 			}
 			// Parse the treasure blob to separate the template and quantity
 			j = FindSubString(sItem, "[");
-			if( j >= 0 ) {
+			if (j >= 0) {
 				nItemQuantity = StringToInt(GetSubString(sItem, j + 1, 4));
 				sItem = GetSubString(sItem, 0, j);
 			}			
@@ -4027,7 +4016,7 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 	object oContainer = OBJECT_SELF;
 	int nPCLevel = GetGlobalNumber("G_PC_LEVEL");
 	// Increase variety of items found at level 1
-	if( nPCLevel == 1 )
+	if (nPCLevel == 1)
 		nPCLevel = 2;
 	int nRoll;
 	string sItem;
@@ -4038,15 +4027,15 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 	for( i = 1; i <= numberOfItems; ++i ) {
 		// Item level is based on the player's current level
 		nItemLevel = nPCLevel + Random(8) - 5;
-		if( nItemLevel < 1 )
+		if (nItemLevel < 1)
 			nItemLevel = 1;		
 		// Random number determines chance of getting a rare or disposable item
 		nRoll = Random(95) + GetGlobalNumber("000_RareItemChance");
-		if( nItemType > 0 && nItemType < 900 && nRoll < 91 )
+		if (nItemType > 0 && nItemType < 900 && nRoll < 91)
 			nRoll = 95;
 		// Determine item template & quantity
 		nItemQuantity = 1;
-		if( nRoll > 100 ) {
+		if (nRoll > 100) {
 			// We found a rare item!
 			sItem = GetTreasureRare(nItemLevel, nItemType);
 			// Reset the probability for next time
@@ -4057,7 +4046,7 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 			// Increase the chance of getting one next time
 			IncrementGlobalNumber("000_RareItemChance", 3);
 			// We rolled a normal item, or item type was specified
-			if( nRoll > 85 || (nItemType > 0 && nItemType < 900) )
+			if (nRoll > 85 || (nItemType > 0 && nItemType < 900))
 				sItem = GetTreasureNormal(nItemLevel, nItemType);
 			// Otherwise, we rolled a disposable item
 			else
@@ -4065,7 +4054,7 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 		}
 		// Parse the treasure blob to separate the template and quantity
 		j = FindSubString(sItem, "[");
-		if( j >= 0 ) {
+		if (j >= 0) {
 			nItemQuantity = StringToInt(GetSubString(sItem, j + 1, 4));
 			sItem = GetSubString(sItem, 0, j);
 		}		
@@ -4157,22 +4146,22 @@ void PlaceTreasureDroid(object oContainer, int numberOfItems, int nItemType) {
 void PlaceTreasurePeragus(object oContainer, int numberOfItems, int nItemType) {
 	int nRoll;	
 	// If the input item type is valid, use it
-	if( nItemType / 100 == 3 || nItemType / 10 == 15 || nItemType == 232 ) {
+	if (nItemType / 100 == 3 || nItemType / 10 == 15 || nItemType == 232) {
 		PlaceTreasure(oContainer, numberOfItems, nItemType);
 	}
 	// Otherwise, roll for item type
 	else {
 		nRoll = Random(100) + GetGlobalNumber("000_RareItemChance");
 		// I believe it is intentional that the rare item chance is not reset
-		if( nRoll >= 88 )
+		if (nRoll >= 88)
 			PlaceTreasure(oContainer, numberOfItems, 300); // Equipment
-		else if( nRoll >= 83 )
+		else if (nRoll >= 83)
 			PlaceTreasure(oContainer, numberOfItems, 150); // Peragus weapons
-		else if( nRoll >= 82 )
+		else if (nRoll >= 82)
 			PlaceTreasure(oContainer, numberOfItems, 210); // Ranged upgrades
-		else if( nRoll >= 81 )
+		else if (nRoll >= 81)
 			PlaceTreasure(oContainer, numberOfItems, 220); // Melee upgrades
-		else if( nRoll >= 80 )
+		else if (nRoll >= 80)
 			PlaceTreasure(oContainer, numberOfItems, 232); // Underlays
 		// Disposables
 		else {
@@ -4188,11 +4177,11 @@ void PlaceTreasurePeragus(object oContainer, int numberOfItems, int nItemType) {
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceHKFactoryTreasure(object oContainer, int numberOfItems, int nItemType) {
 	int nRoll = Random(100);
-	if( nRoll > 70 ) {
+	if (nRoll > 70) {
 		// Shield
 		PlaceTreasure(oContainer, numberOfItems, 541);
 	}
-	else if( nRoll > 40 ) {
+	else if (nRoll > 40) {
 		// Special Weaponry
 		PlaceTreasure(oContainer, numberOfItems, 551);
 	}
