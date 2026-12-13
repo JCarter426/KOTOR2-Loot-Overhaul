@@ -26,3 +26,5 @@ Changes:
 - Light armor has been removed from Jedi loot and replaced with power crystals.
 - Components and Chemicals have been removed from random loot found late in the game, as there are few workbenches and lab stations available at that point. Stimulants are no longer excluded.
 - The availability of certain items has been adjusted to remove some loopholes and present a more consistent experience. Some checks for player level used fixed values, and some checks used the name of the current area. Most of these have been replaced with checks for specific game milestones.
+- Some merchants could contain duplicates of items erroneously.
+- Some NPCs would not drop a lightsaber if killed after the player had already constructed a lightsaber.
