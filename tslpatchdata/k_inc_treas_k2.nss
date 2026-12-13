@@ -651,10 +651,9 @@ int LOOT_GetSpecificClass(int nItemLevel) {
 	// should be more likely to get armor later on Peragus to compensate
 	if (LOOT_IsVeryEarlyGame()) {
 		if (LOOT_HasClothes()) {
-			if (Random(5) < 2)
+			nItemType = 100 * ((Random(9) / 2) + 1);
+			if (nItemType > 400)
 				nItemType = 400;
-			else
-				nItemType = 100 * (Random(4) + 1);
 		}
 		else {
 			nItemType = 100 * (Random(3) + 1);
