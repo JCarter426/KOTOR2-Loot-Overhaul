@@ -2131,15 +2131,17 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 	
 	Item Level    Available Implant Tiers
 	----------------------------------------------
-	1-5           1 only
-	6-14          1-2
-	15-21         1-3
-    22+           1-4
+	1-10          1-2
+	11-20         1-3
+	21+           1-4
 	
-	JC 2025-08-31                                                             */
+	JC 2026-12-12                                                           */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetImplantTier(int nItemLevel) {
-	int nRoll = Random(3 * nItemLevel + 10);
+	int nRoll = 50;
+	if (nItemLevel > 20) nRoll = 100;
+	else if (nItemLevel > 10) nRoll = 75;
+	nRoll = Random(nRoll);
 	if (nRoll >= 75)
 		return 4;
 	if (nRoll >= 50)
@@ -2157,11 +2159,16 @@ int LOOT_GetImplantTier(int nItemLevel) {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2024-05-19                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetImplantNum(int nItemLevel) {
 	// Implants have 10 variations
-	return LOOT_D((nItemLevel + 2) / 3);
+	int nItemNum = LOOT_D((nItemLevel + 2) / 3);
+	// Reflex Package is excluded from Peragus because there is a static drop
+	// for it and only one PC to wear one
+	if (nItemNum == 1 && GetStringRight(GetModuleName(), 3) == "PER")
+		nItemNum += Random(5) + 1;
+	return nItemNum;
 }
 
 
