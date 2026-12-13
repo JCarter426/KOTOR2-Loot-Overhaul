@@ -4,8 +4,7 @@
 	k_inc_treas_k2
 
 	Header file for random loot.
-
-	JC 2025-08-29                                                             */
+	                                                                          */
 ////////////////////////////////////////////////////////////////////////////////
 #include "k_inc_q_crystal"
 #include "k_inc_treasure"
@@ -186,6 +185,7 @@ string LOOT_Suffix(int nItemNum);
 int LOOT_IsEarlyGame();
 int LOOT_IsLateGame();
 int LOOT_IsVeryEarlyGame();
+int LOOT_HasRockets();
 int LOOT_UniqueItemBit(int nItemType, int nItemNum);
 string LOOT_UniqueItemTag(int nItemType, int nItemNum);
 string LOOT_UniqueGlobal(int nItemType);
@@ -350,6 +350,30 @@ int LOOT_IsVeryEarlyGame() {
 	if (GetGlobalBoolean("201_FIRST_ENTER"))
 		return FALSE;
 	return TRUE;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_HasRockets
+
+	Checks whether the player has access to rockets.
+	
+	True if Mira has been recruited to the party or anyone in the active party
+	has Weapon Proficiency: Wrist Mounted Rockets.
+
+	JC 2025-12-12                                                             */
+////////////////////////////////////////////////////////////////////////////////
+
+int LOOT_HasRockets() {
+	if (IsAvailableCreature(NPC_MIRA))
+		return TRUE;
+	object oPC = GetFirstPC();
+	while (GetIsObjectValid(oPC)) {
+		// Weapon Proficiency: Wrist Mounted Rockets
+		if (GetHasFeat(208, oPC))
+			return TRUE;
+		oPC = GetNextPC();
+	}
+	return FALSE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2943,19 +2967,17 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 
 	Determines disposable item type.
 	
-	JC 2025-08-29                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int GetDisposableType() {
 	int nRange;
 	// Limited selection early on (no skill items or grenades)
 	if (LOOT_IsVeryEarlyGame())
 		nRange = 6;
-	// No rockets if no Mira
-	else if (!IsAvailableCreature(NPC_MIRA))
-		nRange = 8;
-	// All access
-	else
+	else if (LOOT_HasRockets())
 		nRange = 9;
+	else
+		nRange = 8;
 	return 900 + 10 * (Random(nRange) + 1);
 }
 
@@ -3501,7 +3523,7 @@ int LOOT_GetSecuritySpikeTier(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 /*	LOOT_GetRocketNum
 
-	Determines item variation for Mira's rockets.
+	Determines item variation for rockets.
 
 	Replaces certain items when better versions are available.
 
