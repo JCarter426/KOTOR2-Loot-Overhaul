@@ -273,7 +273,7 @@ void PlaceHKFactoryTreasure(object oContainer = OBJECT_SELF, int numberOfItems =
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_D()
+/*	LOOT_D
 	
 	Rolls a die of a given size with probability skewed towards larger values.
 	
@@ -289,7 +289,7 @@ int LOOT_D(int nSize) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_Suffix()
+/*	LOOT_Suffix
 
 	Converts an item number to a string to get the final item variation suffix.
 
@@ -314,7 +314,7 @@ string LOOT_Suffix(int nItemNum) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsEarlyGame()
+/*	LOOT_IsEarlyGame
 
 	Checks whether it's early in the game (before escaping Telos).
 
@@ -327,7 +327,7 @@ int LOOT_IsEarlyGame() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsLateGame()
+/*	LOOT_IsLateGame
 
 	Checks whether it's late in the game (from Battle of Telos on).
 
@@ -340,7 +340,7 @@ int LOOT_IsLateGame() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsVeryEarlyGame()
+/*	LOOT_IsVeryEarlyGame
 
 	Checks whether it's very early in the game (before escaping Peragus).
 
@@ -353,7 +353,7 @@ int LOOT_IsVeryEarlyGame() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueItemBit()
+/*	LOOT_UniqueItemBit
 
 	Returns bit position [0-7] for a unique item so its corresponding global can
 	be set or checked.
@@ -364,13 +364,13 @@ int LOOT_IsVeryEarlyGame() {
 	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
-	switch( nItemType ) {
+	switch (nItemType) {
 	// Light Armor
 	case 411: // Qel-Droma
 		return 0;
 	// Medium Armor
 	case 421:
-		switch( nItemNum ) {
+		switch (nItemNum) {
 		case 11: // Exar Kun
 			return 1;
 		case 15: // Jamoh Hogra
@@ -379,7 +379,7 @@ int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
 		break;
 	// Blaster Pistol
 	case 111:
-		switch( nItemNum ) {
+		switch (nItemNum) {
 		case 22: // Onasi
 			return 3;
 		case -1: // Onasi II
@@ -403,7 +403,7 @@ int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
 		return 2;
 	// Headgear
 	case 331:
-		switch( nItemNum ) {
+		switch (nItemNum) {
 		case 25: // Saresh
 			return 3;
 		case 26: // Bindo
@@ -415,7 +415,7 @@ int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
 		return 5;
 	// Robes
 	case 441:
-		switch( nItemNum ) {
+		switch (nItemNum) {
 		case 23: // Arca
 			return 0;
 		case 24: // Aleema
@@ -439,7 +439,7 @@ int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueItemTag()
+/*	LOOT_UniqueItemTag
 
 	Returns the tag of a unique item.
 
@@ -460,7 +460,7 @@ string LOOT_UniqueItemTag(int nItemType, int nItemNum) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueGlobal()
+/*	LOOT_UniqueGlobal
 
 	Returns a string for the global that keeps track of the specified unique
 	item type.
@@ -475,7 +475,7 @@ string LOOT_UniqueItemTag(int nItemType, int nItemNum) {
 	JC 2019-08-03                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 string LOOT_UniqueGlobal(int nItemType) {
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 441:
 		return "LOOT_U_ROBES";
 	case 111:
@@ -494,7 +494,7 @@ string LOOT_UniqueGlobal(int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUniqueGlobalState()
+/*	LOOT_GetUniqueGlobalState
 
 	Returns the corrected value for a unique item global.
 
@@ -515,7 +515,7 @@ int LOOT_GetUniqueGlobalState(int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUniqueFound()
+/*	LOOT_GetUniqueFound
 
 	Checks if a unique item has already been found.
 
@@ -529,7 +529,7 @@ int LOOT_GetUniqueFound(int nItemType, int nItemNum) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_SetUniqueFound()
+/*	LOOT_SetUniqueFound
 
 	Sets whether a unique item has been found.
 
@@ -558,7 +558,7 @@ void LOOT_SetUniqueFound(int nItemType, int nItemNum, int nState) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_DebugItem()
+/*	LOOT_DebugItem
 
 	Prints item details in the feedback screen, for testing.
 
@@ -587,7 +587,7 @@ void LOOT_DebugItem(int nItemLevel, int nClass, int nType, int nSubtype, int nVa
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSpecificClass()
+/*	LOOT_GetSpecificClass
 
 	Determines item class.
 	
@@ -611,7 +611,7 @@ int LOOT_GetSpecificClass(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSpecificType()
+/*	LOOT_GetSpecificType
 
 	Determines item type.
 	
@@ -621,7 +621,7 @@ int LOOT_GetSpecificClass(int nItemLevel) {
 	JC 2025-08-29                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSpecificType(int nItemLevel, int nItemClass) {
-	switch( nItemClass ) {
+	switch (nItemClass) {
 	case 100: // Weapons
 		return LOOT_GetWeaponType();
 	case 200: // Upgrades
@@ -641,7 +641,7 @@ int LOOT_GetSpecificType(int nItemLevel, int nItemClass) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSpecificSubtype()
+/*	LOOT_GetSpecificSubtype
 
 	Determines item subtype.
 	
@@ -651,7 +651,7 @@ int LOOT_GetSpecificType(int nItemLevel, int nItemClass) {
 	JC 2025-08-29                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSpecificSubtype(int nItemLevel, int nItemType) {
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 140: // Lightsaber
 		return LOOT_GetSaberSubtype();
 	case 150: // Peragus Weapons
@@ -675,7 +675,7 @@ int LOOT_GetSpecificSubtype(int nItemLevel, int nItemType) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSpecificVariation()
+/*	LOOT_GetSpecificVariation
 
 	Determines item variation.
 	
@@ -685,7 +685,7 @@ int LOOT_GetSpecificSubtype(int nItemLevel, int nItemType) {
 	JC 2025-08-29                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSpecificVariation(int nItemLevel, int nItemType) {
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 111: // Blaster Pistol
 		return LOOT_GetPistolNum(nItemLevel);
 	case 121: // Blaster Rifle
@@ -763,7 +763,7 @@ int LOOT_GetSpecificVariation(int nItemLevel, int nItemType) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetWeaponType()
+/*	LOOT_GetWeaponType
 
 	Determines weapon item type.
 
@@ -779,7 +779,7 @@ int LOOT_GetWeaponType() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetPistolNum()
+/*	LOOT_GetPistolNum
 
 	Generates item variation number for blaster pistols.
 
@@ -797,7 +797,7 @@ int LOOT_GetPistolNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Blaster Pistol --> Republic Blaster
 			if (nItemLevel >= 9)
 				nRoll = 9;
@@ -938,7 +938,7 @@ int LOOT_GetPistolNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetRifleNum()
+/*	LOOT_GetRifleNum
 
 	Generates item variation number for blaster pistols.
 
@@ -955,7 +955,7 @@ int LOOT_GetRifleNum(int nItemLevel) {
 
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Blaster Carbine --> Repeating Blaster Carbine
 			if (nItemLevel >= 6)
 				nRoll = 6;
@@ -1059,7 +1059,7 @@ int LOOT_GetRifleNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetMeleeNum()
+/*	LOOT_GetMeleeNum
 
 	Generates item variation number for melee weapons.
 
@@ -1077,7 +1077,7 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Short Sword --> Vibroblade
 			if (nItemLevel >= 5)
 				nRoll = 5;
@@ -1177,7 +1177,7 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSaberSubtype()
+/*	LOOT_GetSaberSubtype
 
 	Determines lightsaber subtype (STANDARD, SHORT, or DOUBLE-BLADED).
 
@@ -1187,7 +1187,7 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 	JC 2024-05-18                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetSaberSubtype() {
-	switch( Random(5) ) {
+	switch (Random(5)) {
 	case 4: // Double-Bladed Lightsaber
 		return 143;
 	case 3: // Short Lightsaber
@@ -1197,7 +1197,7 @@ int LOOT_GetSaberSubtype() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSaberColor()
+/*	LOOT_GetSaberColor
 
 	Determines the color for a lightsaber with different rolls depending on
 	which option is input.
@@ -1276,7 +1276,7 @@ int LOOT_GetSaberColor(int nItemLevel, int nColorType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetPeragusWeapon()
+/*	LOOT_GetPeragusWeapon
 
 	Determines weapon type for loot on Peragus.
 
@@ -1293,7 +1293,7 @@ int LOOT_GetSaberColor(int nItemLevel, int nColorType) {
 	JC 2024-05-18                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetPeragusWeapon() {
-	switch( Random(20) ) {
+	switch (Random(20)) {
 	case 0:
 	case 1:
 	case 2:
@@ -1328,7 +1328,7 @@ int LOOT_GetPeragusWeapon() {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUpgradeType()
+/*	LOOT_GetUpgradeType
 
 	Determines the type of upgrade (ARMOR, RANGED, MELEE, or LIGHTSABER).
 
@@ -1347,7 +1347,7 @@ int LOOT_GetPeragusWeapon() {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetUpgradeType(int nFilter) {
 	int nRoll;
-	switch( nFilter ) {
+	switch (nFilter) {
 	case 1: // No lightsaber upgrades if that's specified
 		nRoll = Random(5);
 		break;
@@ -1362,7 +1362,7 @@ int LOOT_GetUpgradeType(int nFilter) {
 		break;
 	}
 	// Check the roll to determine type
-	switch( nRoll ) {
+	switch (nRoll) {
 	case 0:
 	case 1:
 		return 230; // Armor
@@ -1378,7 +1378,7 @@ int LOOT_GetUpgradeType(int nFilter) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUpgradeSubtype()
+/*	LOOT_GetUpgradeSubtype
 
 	Randomly determines an upgrade subtype based on the input type.
 
@@ -1420,7 +1420,7 @@ int LOOT_GetUpgradeSubtype(int nItemType, int nFilter) {
 		nItemType != 240 )
 		nItemType = LOOT_GetUpgradeType();
 	// Different upgrades have different rules
-	switch( nItemType ) {
+	switch (nItemType) {
 	// Ranged
 	case 210:
 		nRoll = Random(12);
@@ -1472,7 +1472,7 @@ int LOOT_GetUpgradeSubtype(int nItemType, int nFilter) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetColorCrystalNum()
+/*	LOOT_GetColorCrystalNum
 
 	Converts a saber color to the matching crystal color because these numbers
 	don't match because who knows why.
@@ -1497,7 +1497,7 @@ int LOOT_GetUpgradeSubtype(int nItemType, int nFilter) {
 	JC 2019-07-31                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetColorCrystalNum(int nInput) {
-	switch( nInput ) {
+	switch (nInput) {
 	case 2: // Red
 		return 4;
 	case 3: // Green
@@ -1518,7 +1518,7 @@ int LOOT_GetColorCrystalNum(int nInput) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetPowerCrystalNum()
+/*	LOOT_GetPowerCrystalNum
 
 	Generates item variation number for lightsaber power crystals.
 
@@ -1545,7 +1545,7 @@ int LOOT_GetPowerCrystalNum(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUpgradeNum()
+/*	LOOT_GetUpgradeNum
 
 	Generates item variation number for upgrades.
 
@@ -1570,7 +1570,7 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 	int nNumItems;
 	
 	// Different upgrade types have their items grouped in different amounts
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 211: // Ranged - Targeting Scope
 		nNumTiers = 4;
 		nItemsPerTier = 4;
@@ -1632,7 +1632,7 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 	// (tens digit for the tier, ones digit for the variation)
 	nItemID = (nItemTier * 10) + Random(nItemsPerTier) + 1;
 	// Exceptions to pad out tiers with fewer items
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 211: // Ranged - Targeting Scope
 		if (nItemID == 44)
 			nItemID = 34;
@@ -1685,7 +1685,7 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetEquipmentType()
+/*	LOOT_GetEquipmentType
 
 	Generates item variation number for equipment.
 
@@ -1705,7 +1705,7 @@ int LOOT_GetEquipmentType() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetBeltNum()
+/*	LOOT_GetBeltNum
 
 	Generates item variation number for belts.
 
@@ -1723,7 +1723,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Adrenaline Amplifier --> Avanced Adrenaline Amplifier
 			if (nItemLevel >= 5)
 				nRoll = 5;
@@ -1860,7 +1860,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetGloveNum()
+/*	LOOT_GetGloveNum
 
 	Generates item variation number for gloves.
 
@@ -1878,7 +1878,7 @@ int LOOT_GetGloveNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 2: // Exchange Casual Gloves --> Exchange Work Gloves
 			if (nItemLevel >= 7)
 				nRoll = 7;
@@ -1957,7 +1957,7 @@ int LOOT_GetGloveNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetHeadgearNum()
+/*	LOOT_GetHeadgearNum
 
 	Generates item variation number for headgear.
 
@@ -1976,7 +1976,7 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Neural Band --> Matukai Meditation Band
 			if (nItemLevel >= 23)
 				nRoll = 23;
@@ -2089,7 +2089,7 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetImplantTier()
+/*	LOOT_GetImplantTier
 	
 	A random value in the range of 1-100 is determines the implant tier,
 	following the table below.
@@ -2127,7 +2127,7 @@ int LOOT_GetImplantTier(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetImplantNum()
+/*	LOOT_GetImplantNum
 
 	Generates item variation number for all implant tiers.
 
@@ -2146,7 +2146,7 @@ int LOOT_GetImplantNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetLightArmorNum()
+/*	LOOT_GetLightArmorNum
 
 	Generates item variation number for light armor.
 
@@ -2165,7 +2165,7 @@ int LOOT_GetArmorType() {
 ////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetLightArmorNum()
+/*	LOOT_GetLightArmorNum
 
 	Generates item variation number for light armor.
 
@@ -2185,7 +2185,7 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 	if (nRoll <= 3 && nItemLevel > 5) // Light Combat Suit, Combat Suit, & Heavy Combat Suit
 		nRoll = Random(nItemLevel - 4) + 5;
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 4: // Mandalorian Combat Suit --> Mandalorian Heavy Suit
 			if (nItemLevel >= 9)
 				nRoll = 9;
@@ -2228,7 +2228,7 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetMediumArmorNum()
+/*	LOOT_GetMediumArmorNum
 
 	Generates item variation number for medium armor.
 
@@ -2248,7 +2248,7 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 	if (nRoll <= 3 && nItemLevel > 5) // Military Suit, Light Battle Armor, & Echani Battle Armor
 		nRoll = Random(nItemLevel - 4) + 5;
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 4: // Cinnagar War Suit --> Heavy Cinnagar War Suit
 			if (nItemLevel >= 12)
 				nRoll = 12;
@@ -2308,7 +2308,7 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetHeavyArmorNum()
+/*	LOOT_GetHeavyArmorNum
 
 	Generates item variation number for heavy armor.
 
@@ -2335,7 +2335,7 @@ int LOOT_GetHeavyArmorNum(int nItemLevel) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetRobeNum()
+/*	LOOT_GetRobeNum
 
 	Generates item variation number for robes.
 
@@ -2358,7 +2358,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // No clothing ever
 			nRoll = 2;
 		case 2: // Padawan --> Jedi
@@ -2498,7 +2498,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidItemType()
+/*	LOOT_GetDroidItemType
 
 	Determines droid item type.
 
@@ -2511,7 +2511,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 	JC 2024-05-18                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetDroidItemType() {
-	switch( Random(8) ) {
+	switch (Random(8)) {
 	case 0:
 		return 530; // Droid Armor
 	case 1:
@@ -2527,7 +2527,7 @@ int LOOT_GetDroidItemType() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidInterfaceNum()
+/*	LOOT_GetDroidInterfaceNum
 
 	Generates item variation for droid interfaces.
 
@@ -2544,7 +2544,7 @@ int LOOT_GetDroidInterfaceNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Droid Optimized Interface --> Droid Lockout Bypass
 			if (nItemLevel >= 4)
 				nRoll = 4;
@@ -2588,7 +2588,7 @@ int LOOT_GetDroidInterfaceNum(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidUtilityNum()
+/*	LOOT_GetDroidUtilityNum
 
 	Generates item variation for droid utilities.
 
@@ -2605,7 +2605,7 @@ int LOOT_GetDroidUtilityNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Droid Motion Tracker --> Droid Perception Sensors
 			if (nItemLevel >= 8)
 				nRoll = 8;
@@ -2651,7 +2651,7 @@ int LOOT_GetDroidUtilityNum(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidArmorNum()
+/*	LOOT_GetDroidArmorNum
 
 	Generates item variation for droid armor.
 
@@ -2677,7 +2677,7 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Impact Armor I --> Impact Armor II
 			if (nItemLevel >= 4) {
 				if (nItemLevel >= 7 || Random(2) == 0)
@@ -2760,7 +2760,7 @@ int LOOT_GetDroidArmorNum(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidShieldSubtype()
+/*	LOOT_GetDroidShieldSubtype
 
 	Generates subtype for droid shields.
 
@@ -2775,7 +2775,7 @@ int LOOT_GetDroidShieldSubtype() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidShieldTier()
+/*	LOOT_GetDroidShieldTier
 
 	Determines item tier for droid shields. Both shield subtypes have three
 	tiers.
@@ -2793,7 +2793,7 @@ int LOOT_GetDroidShieldTier(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidShieldNum()
+/*	LOOT_GetDroidShieldNum
 
 	Generates item variation for droid shields.
 
@@ -2824,9 +2824,9 @@ int LOOT_GetDroidShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 		nItemTier = LOOT_GetDroidShieldTier(nItemLevel);
 	}
 
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 541: // Droid Shield - Energy
-		switch( nItemTier ) {
+		switch (nItemTier) {
 		case 1: // Deflector Mark I
 			return 1;
 		case 2: // Deflector Mark II
@@ -2836,7 +2836,7 @@ int LOOT_GetDroidShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 		}
 		break;
 	case 542: // Droid Shield - Environmental
-		switch( nItemTier ) {
+		switch (nItemTier) {
 		case 1: // Defense Barrier
 			return 3;
 		case 2: // Energy Collector
@@ -2850,7 +2850,7 @@ int LOOT_GetDroidShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDroidDeviceNum()
+/*	LOOT_GetDroidDeviceNum
 
 	Generates item variation for droid devices.
 
@@ -2875,7 +2875,7 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 1: // Neural Pacifier --> Neural Scrambler
 			if (nItemLevel >= 5)
 				nRoll = 5;
@@ -2939,7 +2939,7 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	GetDisposableType()
+/*	GetDisposableType
 
 	Determines disposable item type.
 	
@@ -2960,7 +2960,7 @@ int GetDisposableType() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	GetDisposableSubtype()
+/*	GetDisposableSubtype
 
 	Determines disposable item subtype.
 
@@ -2970,7 +2970,7 @@ int GetDisposableType() {
 	JC 2024-05-19                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int GetDisposableSubtype(int nItemLevel, int nItemType) {
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 920: // Components & Chemicals
 		return LOOT_GetComponentChemicalSubtype();
 	case 930: // Shields
@@ -2988,7 +2988,7 @@ int GetDisposableSubtype(int nItemLevel, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetComponentChemicalSubtype()
+/*	LOOT_GetComponentChemicalSubtype
 
 	Generates subtype for components/chemicals.
 
@@ -2999,7 +2999,7 @@ int LOOT_GetComponentChemicalSubtype() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetShieldSubtype()
+/*	LOOT_GetShieldSubtype
 
 	Generates subtype for shields.
 
@@ -3016,7 +3016,7 @@ int LOOT_GetShieldSubtype() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetShieldTier()
+/*	LOOT_GetShieldTier
 
 	Determines item tier for shields.
 
@@ -3037,7 +3037,7 @@ int LOOT_GetShieldTier(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetShieldNum()
+/*	LOOT_GetShieldNum
 
 	Generates item variation for shields.
 
@@ -3071,9 +3071,9 @@ int LOOT_GetShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 	if (nItemTier < 1 || nItemTier > 4) {
 		nItemTier = LOOT_GetShieldTier(nItemLevel);
 	}
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 931: // Shield - Energy
-		switch( nItemTier ) {
+		switch (nItemTier) {
 		case 1:
 			return 1; // Energy Shield
 		case 2:
@@ -3085,7 +3085,7 @@ int LOOT_GetShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 		}
 		break;
 	case 932: // Shield - Enviro
-		switch( nItemTier ) {
+		switch (nItemTier) {
 		case 1:
 			return 1; // Energy Shield
 		case 2:
@@ -3096,7 +3096,7 @@ int LOOT_GetShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 		}
 		break;
 	case 933: // Shield - Melee
-		switch( nItemTier ) {
+		switch (nItemTier) {
 		case 1:
 			return 2; // Mandalorian Melee Shield
 		case 2:
@@ -3110,7 +3110,7 @@ int LOOT_GetShieldNum(int nItemLevel, int nItemType, int nItemTier) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetShieldQuantity()
+/*	LOOT_GetShieldQuantity
 
 	Determines amount of shields to give, based on type.
 
@@ -3149,7 +3149,7 @@ int LOOT_GetShieldQuantity(int nItemLevel, int nItemType, int nItemTier) {
 
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetMedicalSubtype()
+/*	LOOT_GetMedicalSubtype
 
 	Generates subtype for medical items.
 
@@ -3160,7 +3160,7 @@ int LOOT_GetMedicalSubtype() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetMedpacTier()
+/*	LOOT_GetMedpacTier
 
 	Determines item tier for medical items (medpacs and repair kits).
 
@@ -3177,7 +3177,7 @@ int LOOT_GetMedpacTier(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetStimSubtype()
+/*	LOOT_GetStimSubtype
 
 	Generates subtype for stimulants.
 
@@ -3206,7 +3206,7 @@ int LOOT_GetStimSubtype(int nFilter) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetStimTier()
+/*	LOOT_GetStimTier
 
 	Determines item tier for stimulants.
 
@@ -3227,7 +3227,7 @@ int LOOT_GetStimTier(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetStimNum()
+/*	LOOT_GetStimNum
 
 	Generates item variation number for stimulants.
 
@@ -3273,7 +3273,7 @@ int LOOT_GetStimNum(int nItemLevel, int nItemType, int nItemTier) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetGrenadeSubtype()
+/*	LOOT_GetGrenadeSubtype
 
 	Determines grenade subtype (ADHESIVE, CONCUSSION, CRYOBAN, FRAG, ION,
 	PLASMA, POISON, SONIC, or THERMAL DETONATOR).
@@ -3307,7 +3307,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 	int nRoll = Random(20);	
 	// Level 1-3
 	if (nItemLevel < 4) {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 0:
 			return 978; // Sonic
 		case 1:
@@ -3323,7 +3323,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 	}
 	// Level 4-6
 	else if (nItemLevel < 7) {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 0:
 			return 978; // Sonic
 		case 1:
@@ -3342,7 +3342,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 	}
 	// Level 7-10
 	else if (nItemLevel < 11) {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 0:
 		case 1:
 			return 978; // Sonic
@@ -3369,7 +3369,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 	}
 	// Level 11-14
 	else if (nItemLevel < 15) {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 0:
 		case 1:
 			return 978; // Sonic
@@ -3399,7 +3399,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 	}
 	// Level 15+
 	else {
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 0:
 			return 974; // Thermal Detonator
 		case 1:
@@ -3433,7 +3433,7 @@ int LOOT_GetGrenadeSubtype(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetGrenadeQuantity()
+/*	LOOT_GetGrenadeQuantity
 
 	Determines amount of grenades to give, based on type.
 
@@ -3449,7 +3449,7 @@ int LOOT_GetGrenadeQuantity(int nItemLevel, int nItemType) {
 	// If the item type isn't known, randomly generate it
 	if (nItemType < 971 && nItemType > 979)
 		nItemType = LOOT_GetGrenadeSubtype(nItemLevel);
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 971: // Adhesive
 	case 972: // Concussion
 	case 973: // CryoBan
@@ -3477,7 +3477,7 @@ int LOOT_GetSkillSubtype() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetSecuritySpikeTier()
+/*	LOOT_GetSecuritySpikeTier
 
 	Determines security spike tier.
 
@@ -3499,7 +3499,7 @@ int LOOT_GetSecuritySpikeTier(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetRocketNum()
+/*	LOOT_GetRocketNum
 
 	Determines item variation for Mira's rockets.
 
@@ -3518,7 +3518,7 @@ int LOOT_GetRocketNum(int nItemLevel) {
 	// Roll for rocket type
 	int nRoll = Random(nRange);
 	int nItemNum;
-	switch( nRoll ) {
+	switch (nRoll) {
 	case 0: // Tranquilizer Dart
 		nItemNum = 2;
 		break;
@@ -3556,7 +3556,7 @@ int LOOT_GetRocketNum(int nItemLevel) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetDisposableLateGame()
+/*	LOOT_GetDisposableLateGame
 
 	Determines disposable item type for loot rolled late in the game.
 
@@ -3587,7 +3587,7 @@ int LOOT_GetDisposableLateGame(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetItemPrefix()
+/*	LOOT_GetItemPrefix
 
 	Returns a string for item templates, without the suffix for the item
 	variation number.
@@ -3595,7 +3595,7 @@ int LOOT_GetDisposableLateGame(int nItemLevel) {
 	JC 2024-04-27                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 string GetItemPrefix(int nItemType) {
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 111: return "w_blaste_";
 	case 121: return "w_brifle_";
 	case 131: return "w_melee_";
@@ -3643,7 +3643,7 @@ string GetItemPrefix(int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	GetTreasureSpecific()
+/*	GetTreasureSpecific
 
 	Generates template string for random loot.
 
@@ -3706,7 +3706,7 @@ string GetBundlePrefix(int nItemLevel, int nItemType) {
 	int nItemNum = 1;
 	int nItemQuantity = 1; // default to 1 item
 
-	switch( nItemType ) {
+	switch (nItemType) {
 	case 911: // Credits
 		sTemplate = "g_i_credits015";
 		nItemQuantity = Random(10 * nItemLevel) + Random(50) + 20;
@@ -3827,7 +3827,7 @@ string GetBundlePrefix(int nItemLevel, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	GetTreasureBundle()
+/*	GetTreasureBundle
 
 	Generates template string for disposable items.
 
@@ -3861,7 +3861,7 @@ string GetTreasureBundle(int nItemLevel, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	GetTreasureNormal()
+/*	GetTreasureNormal
 
 	Generates a template string for an item of normal quality.
 
@@ -3875,7 +3875,7 @@ string GetTreasureNormal(int nItemLevel, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	GetTreasureRare()
+/*	GetTreasureRare
 
 	Generates a template string for an item of higher quality than the player's
 	current level (+5 bonus).
@@ -3896,7 +3896,7 @@ string GetTreasureRare(int nItemLevel, int nItemType) {
 ////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	PlaceTreasureDisposable()
+/*	PlaceTreasureDisposable
 
 	Places disposable items in a container.
 
@@ -3936,7 +3936,7 @@ void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	PlaceTreasure()
+/*	PlaceTreasure
 
 	Places treasure in a container.
 
@@ -4002,7 +4002,7 @@ void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	PlaceCritterTreasure()
+/*	PlaceCritterTreasure
 
 	Places treasure on a creature.
 
@@ -4064,7 +4064,7 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	PlaceTreasureJedi()
+/*	PlaceTreasureJedi
 
 	Places Jedi-themed treasure.
 
@@ -4089,7 +4089,7 @@ void PlaceTreasureJedi(object oContainer, int numberOfItems) {
 		IncrementGlobalNumber("000_RareItemChance", 3);		
 		// Roll for item type
 		nRoll = Random(10);
-		switch( nRoll ) {
+		switch (nRoll) {
 		case 0:
 			nItemType = 240; // Lightsaber Upgrades (any)
 			break;
@@ -4112,7 +4112,7 @@ void PlaceTreasureJedi(object oContainer, int numberOfItems) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	PlaceTreasureDroid()
+/*	PlaceTreasureDroid
 
 	Places Droid-themed treasure.
 
@@ -4127,7 +4127,7 @@ void PlaceTreasureDroid(object oContainer, int numberOfItems, int nItemType) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	PlaceTreasurePeragus()
+/*	PlaceTreasurePeragus
 
 	Places treasure on Peragus.
 
