@@ -186,7 +186,7 @@ string LOOT_Suffix(int nItemNum);
 int LOOT_IsEarlyGame();
 int LOOT_IsLateGame();
 int LOOT_IsVeryEarlyGame();
-int LOOT_UniqueItemID(int nItemType, int nItemNum);
+int LOOT_UniqueItemBit(int nItemType, int nItemNum);
 string LOOT_UniqueItemTag(int nItemType, int nItemNum);
 string LOOT_UniqueGlobal(int nItemType);
 int LOOT_GetUniqueGlobalState(int nItemType);
@@ -353,17 +353,17 @@ int LOOT_IsVeryEarlyGame() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueItemID()
+/*	LOOT_UniqueItemBit()
 
-	Returns an ID for a unique item so its corresponding global can be set or
-	checked.
+	Returns bit position [0-7] for a unique item so its corresponding global can
+	be set or checked.
 
 	- nItemType: Item type (item classifications)
 	- nItemNum: Item variation number
 
-	JC 2026-12-11                                                             */
+	JC 2026-12-12                                                             */
 ////////////////////////////////////////////////////////////////////////////////
-int LOOT_UniqueItemID(int nItemType, int nItemNum) {
+int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
 	switch( nItemType ) {
 	// Light Armor
 	case 411: // Qel-Droma
@@ -394,7 +394,7 @@ int LOOT_UniqueItemID(int nItemType, int nItemNum) {
 		return 6;
 	// Armband
 	case 351: // Vao
-		return 102;
+		return 1;
 	// Belt
 	case 311: // Qel-Droma
 		return 0;
@@ -525,7 +525,7 @@ int LOOT_GetUniqueGlobalState(int nItemType) {
 	JC 2019-09-07                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetUniqueFound(int nItemType, int nItemNum) {
-	return LOOT_GetUniqueGlobalState(nItemType) >> (LOOT_UniqueItemID(nItemType, nItemNum));
+	return LOOT_GetUniqueGlobalState(nItemType) >> (LOOT_UniqueItemBit(nItemType, nItemNum));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -545,7 +545,7 @@ int LOOT_GetUniqueFound(int nItemType, int nItemNum) {
 void LOOT_SetUniqueFound(int nItemType, int nItemNum, int nState) {
 	string sGlobal = LOOT_UniqueGlobal(nItemType);
 	int nGlobal = GetGlobalNumber(sGlobal);
-	int nAdjust = 1 << LOOT_UniqueItemID(nItemType, nItemNum);
+	int nAdjust = 1 << LOOT_UniqueItemBit(nItemType, nItemNum);
 	
 	// 2 Onasi Blasters are permitted, so we have to switch IDs for the second
 	if ((nItemType == 111 && nAdjust == 8) && LOOT_GetUniqueFound(111, 22))
@@ -2449,7 +2449,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 	if (nItemNum >= 23) {
 		nGlobal = LOOT_GetUniqueGlobalState(441);
 		// If we found it before, replace it
-		if (nGlobal >> LOOT_UniqueItemID(441, nItemNum)) {
+		if (nGlobal >> LOOT_UniqueItemBit(441, nItemNum)) {
 			if (nGlobal == 255)
 				nItemNum = 0;
 			else {
@@ -2459,7 +2459,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 				// Start with numbers less than what we rolled and look for a
 				// unique item we haven't found yet
 				while (i >= 23) {
-					if (!(nGlobal >> LOOT_UniqueItemID(441, i))) {
+					if (!(nGlobal >> LOOT_UniqueItemBit(441, i))) {
 						nItemNum = i;
 						i = 0;
 					}
@@ -2468,7 +2468,7 @@ int LOOT_GetRobeNum(int nItemLevel) {
 				}
 				// If none were found, increase the number until we find one
 				while (i > 0 && j <= 30) {
-					if (!(nGlobal >> LOOT_UniqueItemID(441, j))) {
+					if (!(nGlobal >> LOOT_UniqueItemBit(441, j))) {
 						nItemNum = j;
 						i = 0;
 					}
