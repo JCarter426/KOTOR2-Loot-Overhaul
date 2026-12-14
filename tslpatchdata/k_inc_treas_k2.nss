@@ -840,8 +840,7 @@ int LOOT_GetWeaponType() {
 
 	Generates item variation number for blaster pistols.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -1104,8 +1103,7 @@ int LOOT_GetRifleNum(int nItemLevel) {
 
 	Generates item variation number for melee weapons.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -1555,23 +1553,16 @@ int LOOT_GetColorCrystalNum(int nInput) {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2024-05-19                                                             */
+	JC 2026-12-14                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetPowerCrystalNum(int nItemLevel) {
 	// Power crystals have 25 variations
 	if (nItemLevel > 25)
 		nItemLevel = 25;
 	int nRoll = LOOT_D(nItemLevel);	
-	// Replace the Solari Crystal if it's been found before
-	if (nRoll == 21) {
-		if (LOOT_GetUniqueFound(244, 21)) {
-			nRoll = LOOT_D(nItemLevel - 1);
-			if (nRoll >= 21)
-				nRoll += 1;
-		}
-		else
-			LOOT_SetUniqueFound(244, 21, TRUE);
-	}
+	// Solari Crystal is excluded from random loot
+	if (nRoll == 21)
+		nRoll += Random(4) + 1;
 	return nRoll;
 }
 
@@ -1731,8 +1722,7 @@ int LOOT_GetEquipmentType() {
 
 	Generates item variation number for belts.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -1875,8 +1865,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 
 	Generates item variation number for gloves.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -1958,8 +1947,7 @@ int LOOT_GetGloveNum(int nItemLevel) {
 
 	Generates item variation number for headgear.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -2110,8 +2098,7 @@ int LOOT_GetImplantNum(int nItemLevel) {
 
 	Generates item variation number for light armor.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	JC 2025-08-29                                                             */
 ////////////////////////////////////////////////////////////////////////////////
@@ -2129,8 +2116,7 @@ int LOOT_GetArmorType() {
 
 	Generates item variation number for light armor.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -2181,8 +2167,7 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 
 	Generates item variation number for medium armor.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
@@ -2212,21 +2197,11 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 				nItemNum = nRoll;
 			break;
 
-		case 7: // Verpine Fiber Mesh --> Exar Kun's Light Battle Suit
-			if (nItemLevel >= 11)
-				nRoll = 11;
+		case 7: // Verpine Fiber Mesh --> Verpine Fiber Ultramesh
+			if (nItemLevel >= 13)
+				nRoll = 13;
 			else
 				nItemNum = nRoll;
-			break;
-		case 11: // *Exar Kun's Light Battle Suit*
-			// Replace with Verpine Fiber Ultramesh based on item level OR
-			// if it was found before
-			if (nItemLevel >= 13 || LOOT_GetUniqueFound(421, 11))
-				nRoll = 13;
-			else {
-				LOOT_SetUniqueFound(421, 11, TRUE);
-				nItemNum = nRoll;
-			}
 			break;
 
 		case 8: // Krath Heavy Armor --> Krath Holy Battle Suit
@@ -2276,22 +2251,23 @@ int LOOT_GetHeavyArmorNum(int nItemLevel) {
 
 	Generates item variation number for robes.
 
-	Replaces certain items when better versions are available and checks if
-	unique items have been found before granting them.
+	Replaces certain items when better versions are available.
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2021-01-03                                                             */
+	JC 2026-12-14                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetRobeNum(int nItemLevel) {
+	// Unique robes are excluded from random loot
+	if (nItemLevel > 22)
+		return Random(8) + 15;
+		
 	if (nItemLevel < 1)
 		nItemLevel = 1;
+	
 	// Robes have 30 variations
 	int nRoll = LOOT_D(nItemLevel);
 	int nItemNum = 0;
-	int nGlobal;
-	int i;
-	int j;
 	
 	// Replacement table for if a better version of what we rolled is available
 	do {
@@ -2382,50 +2358,6 @@ int LOOT_GetRobeNum(int nItemLevel) {
 		}
 	} while (nItemNum <= 0);
 	
-	// If we rolled a unique item, we have to check if we found it before
-	if (nItemNum >= 23) {
-		nGlobal = LOOT_GetUniqueGlobalState(441);
-		// If we found it before, replace it
-		if (nGlobal & (1 << LOOT_UniqueItemBit(441, nItemNum))) {
-			if (nGlobal == 255)
-				nItemNum = 0;
-			else {
-				i = nRoll - 1;
-				j = nRoll + 1;
-				nItemNum = 0;
-				// Start with numbers less than what we rolled and look for a
-				// unique item we haven't found yet
-				while (i >= 23) {
-					if (!(nGlobal & (1 << LOOT_UniqueItemBit(441, i)))) {
-						nItemNum = i;
-						i = 0;
-					}
-					else
-						--i;
-				}
-				// If none were found, increase the number until we find one
-				while (i > 0 && j <= 30) {
-					if (!(nGlobal & (1 << LOOT_UniqueItemBit(441, j)))) {
-						nItemNum = j;
-						i = 0;
-					}
-					else
-						++j;
-				}
-			}
-			// If all unique items have been found, roll for a non-unique item
-			// (outputs a value of 15-22)
-			if (nItemNum < 23)
-				nItemNum = 22 - Random(8);
-			// Otherwise, set that whatever we got was found
-			else
-				LOOT_SetUniqueFound(441, nItemNum, TRUE);
-		}
-		// Otherwise, it's a new item, so set that we found it 
-		else
-			LOOT_SetUniqueFound(441, nItemNum, TRUE);
-	}
-
 	return nItemNum;
 }
 
