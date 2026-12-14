@@ -845,7 +845,7 @@ int LOOT_GetWeaponType() {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2024-05-19                                                             */
+	JC 2026-12-13                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetPistolNum(int nItemLevel) {
 	// Pistols have 30 variations
@@ -867,21 +867,17 @@ int LOOT_GetPistolNum(int nItemLevel) {
 			else
 				nItemNum = nRoll;
 			break;
-		case 12: // Mandalorian Blaster --> Onasi Blaster
+		case 12: // Mandalorian Blaster --> Arkanian Pistol
 			if (nItemLevel >= 22)
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
 			break;
-		case 22: // *Onasi Blaster*
-			// Replace with Micro-Pulse Blaster based on item level OR
-			// if two have already been found
-			if (nItemLevel >= 26 || LOOT_GetUniqueFound(111, -1))
+		case 22: // Arkanian Pistol -> Micro-Pulse Blaster
+			if (nItemLevel >= 26)
 				nRoll = 26;
-			else {
-				LOOT_SetUniqueFound(111, 22, TRUE);
+			else
 				nItemNum = nRoll;
-			}
 			break;
 
 		case 2: // Ion Blaster --> Aratech Droid Oxidizer
@@ -972,16 +968,6 @@ int LOOT_GetPistolNum(int nItemLevel) {
 				nRoll = 25;
 			else
 				nItemNum = nRoll;
-			break;
-
-		case 30: // *Freedon Nadd's Blaster*
-			// If it was found before, replace with a random high level item
-			if (LOOT_GetUniqueFound(111, nRoll))
-				nRoll = Random(6) + 24;
-			else {
-				LOOT_SetUniqueFound(111, 30, TRUE);
-				nItemNum = nRoll;
-			}
 			break;
 		
 		default:
@@ -1123,7 +1109,7 @@ int LOOT_GetRifleNum(int nItemLevel) {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2024-05-19                                                             */
+	JC 2026-12-13                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetMeleeNum(int nItemLevel) {
 	// Melee weapons have 30 variations
@@ -1210,16 +1196,6 @@ int LOOT_GetMeleeNum(int nItemLevel) {
 				nRoll = 22;
 			else
 				nItemNum = nRoll;
-			break;
-
-		case 30: // *Freyyr's Warblade*
-			// If it was found before, replace with a random high level item
-			if (LOOT_GetUniqueFound(131, nRoll))
-				nRoll = Random(10) + 20;
-			else {
-				LOOT_SetUniqueFound(131, 30, TRUE);
-				nItemNum = nRoll;
-			}
 			break;
 		
 		default:
@@ -1744,19 +1720,10 @@ int LOOT_GetUpgradeNum(int nItemLevel, int nItemType, int nItemTier) {
 
 	Generates item variation number for equipment.
 
-	JC 2025-08-29                                                             */
+	JC 2026-12-13                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetEquipmentType() {
-	int nRoll;
-	// 5% Chance of rolling Vao Armband if not already found or too early in game
-	if (Random(20) == 0 && !LOOT_IsEarlyGame()&& !LOOT_GetUniqueFound(351, 102)) {
-		nRoll = 5;
-		LOOT_SetUniqueFound(351, 102, TRUE);
-	}
-	else {
-		nRoll = Random(4) + 1;
-	}
-	return 300 + 10 * nRoll;
+	return 300 + 10 * (Random(4) + 1);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -1769,7 +1736,7 @@ int LOOT_GetEquipmentType() {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2025-08-29                                                             */
+	JC 2026-12-13                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetBeltNum(int nItemLevel) {
 	// Belts have 30 variations
@@ -1893,16 +1860,6 @@ int LOOT_GetBeltNum(int nItemLevel) {
 			else
 				nItemNum = nRoll;
 			break;
-
-		case 27: // *Qel-Droma Belt*
-			// If it was found before, replace with Jal Shey Mentor Belt
-			if (LOOT_GetUniqueFound(311, nRoll))
-				nRoll = 30;
-			else {
-				LOOT_SetUniqueFound(311, 27, TRUE);
-				nItemNum = nRoll;
-			}
-			break;
 		
 		default:
 			nItemNum = nRoll;
@@ -1923,7 +1880,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2024-05-19                                                             */
+	JC 2026-12-13                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetGloveNum(int nItemLevel) {
 	// Gloves have 30 variations
@@ -1986,19 +1943,6 @@ int LOOT_GetGloveNum(int nItemLevel) {
 			else
 				nItemNum = nRoll;
 			break;
-
-		case 27: // *Ossluk's Gloves*
-			// If it was found before, replace with a random high level item
-			if (LOOT_GetUniqueFound(321, nRoll)) {
-				nRoll = Random(8) + 22;
-				if (nRoll == 27)
-					nRoll = 30;
-			}
-			else {
-				LOOT_SetUniqueFound(321, 27, TRUE);
-				nItemNum = nRoll;
-			}
-			break;
 		
 		default:
 			nItemNum = nRoll;
@@ -2019,7 +1963,7 @@ int LOOT_GetGloveNum(int nItemLevel) {
 
 	- nItemLevel: Item level determining the quality of the items we can get
 
-	JC 2025-08-29                                                             */
+	JC 2026-12-13                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetHeadgearNum(int nItemLevel) {
 	// Headgear have 30 variations
@@ -2087,48 +2031,6 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 				nRoll = 15;
 			else
 				nItemNum = nRoll;
-			break;
-
-		case 25: // *Circlet of Saresh*
-			// If it was found before, replace it
-			if (LOOT_GetUniqueFound(331, 25)) {
-				// Bindo's Band if that hasn't been found
-				if (!LOOT_GetUniqueFound(331, 26)) {
-					LOOT_SetUniqueFound(331, 26, TRUE);
-					nItemNum = 26;
-				}
-				// Matukai Meditation Band
-				else if (Random(2) == 0)
-					nRoll = 23;
-				// Force Focusing Visor
-				else
-					nRoll = 30;
-			}
-			else {
-				LOOT_SetUniqueFound(331, 25, TRUE);
-				nItemNum = nRoll;
-			}
-			break;
-
-		case 26: // *Bindo's Band*
-			// If it was found before, replace it
-			if (LOOT_GetUniqueFound(331, 26)) {
-				// Circlet of Saresh if that hasn't been found
-				if (!LOOT_GetUniqueFound(331, 25)) {
-					LOOT_SetUniqueFound(331, 25, TRUE);
-					nItemNum = 25;
-				}
-				// Matukai Meditation Band
-				else if (Random(2) == 0)
-					nRoll = 23;
-				// Force Focusing Visor
-				else
-					nRoll = 30;
-			}
-			else {
-				LOOT_SetUniqueFound(331, 26, TRUE);
-				nItemNum = nRoll;
-			}
 			break;
 		
 		default:
@@ -2264,16 +2166,6 @@ int LOOT_GetLightArmorNum(int nItemLevel) {
 			else
 				nItemNum = nRoll;
 			break;
-
-		case 15: // *Ulic Qel-Droma's Mesh Suit*
-			// If it was found before, replace with a random high level item
-			if (LOOT_GetUniqueFound(411, 15))
-				nRoll = 14 - Random(6);
-			else {
-				LOOT_SetUniqueFound(411, 15, TRUE);
-				nItemNum = nRoll;
-			}
-			break;
 		
 		default:
 			nItemNum = nRoll;
@@ -2342,16 +2234,6 @@ int LOOT_GetMediumArmorNum(int nItemLevel) {
 				nRoll = 10;
 			else
 				nItemNum = nRoll;
-			break;
-
-		case 15: // *Jamoh Hogra's Battle Armor*
-			// If it was found before, replace with Powered Light Batle Armor
-			if (LOOT_GetUniqueFound(421, 15))
-				nRoll = 9;
-			else {
-				LOOT_SetUniqueFound(421, 15, TRUE);
-				nItemNum = nRoll;
-			}
 			break;
 		
 		default:
