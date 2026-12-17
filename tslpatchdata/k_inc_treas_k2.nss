@@ -142,37 +142,100 @@ int EXTRA_SABER_COLORS = 0;
 *******************************************************************************/
 
 /*******************************************************************************
-	Unique Item Index
+	Unique Item IDs
 ********************************************************************************
 
 Weapons & Armor - LOOT_U_ARMS
-* 0 Armor - Qel-Droma
-* 1 Armor - Exar Kun
-* 2 Armor - Jamoh Hogra
-* 3 Blaster - Onasi
-* 4 Blaster - Onasi II
-* 5 Blaster - Nadd
-* 6 Melee - Freyyr
+* 10 Ulic Qel-Droma's Mesh Suit
+* 11 Exar Kun's Light Battle Suit
+* 12 Jamoh Hogra's Battle Armor
+* 13 Onasi Blaster
+* 14 Freedon Nadd's Blaster
+* 15 Freyyr's Warblade
 
 Equipment - LOOT_U_EQUIP
-* 0 Belt - Qel-Droma
-* 1 Armband - Vao
-* 2 Glove - Ossuk
-* 3 Headgear - Saresh
-* 4 Headgear - Bindo
-* 5 Crystal - Solari
+* 20 Qel-Droma Belt
+* 21 Vao Armband
+* 22 Ossluk's Gloves
+* 23 Circlet of Saresh
+* 24 Bindo's Band
+* 25 Solari Crystal
 
 Robes - LOOT_U_ROBES
-* 0 Robe - Arca
-* 1 Robe - Aleema
-* 2 Robe - Sylvar
-* 3 Robe - Malak
-* 4 Robe - Jolee
-* 5 Robe - Thon
-* 6 Robe - Crado
-* 7 Robe - Nomi
+* 30 Arca Jeth's Robe
+* 31 Aleema Keto's Robe
+* 32 Sylvar's Robe
+* 33 Darth Malak's Armor
+* 34 Jolee's Robe
+* 35 Thon's Robe
+* 36 Crado's Robe
+* 37 Nomi's Robe
 
 *******************************************************************************/
+
+/*******************************************************************************
+	Unique Item Categories
+********************************************************************************
+
+ROBE - JEDI
+* Arca Jeth's Robe
+* Sylvar's Robe
+* Jolee's Robe
+* Thon's Robe
+* Nomi's Robe
+
+ROBE - SITH
+* Aleema Keto's Robe
+* Darth Malak's Armor
+* Crado's Robe
+
+WEAPON/ARMOR/EQUIPMENT - JEDI
+* Qel-Droma Belt
+* Circlet of Saresh
+* Bindo's Band
+* Solari Crystal
+
+WEAPON/ARMOR/EQUIPMENT - SITH
+* Ulic Qel-Droma's Mesh Suit
+* Exar Kun's Light Battle Suit
+* Qel-Droma Belt
+* Freedon Nadd's Blaster
+
+WEAPON/ARMOR/EQUIPMENT - HERO
+* Onasi Blaster
+* Freyyr's Warblade
+* Vao Armband
+
+WEAPON/ARMOR/EQUIPMENT - UNDERWORLD
+* Jamoh Hogra's Battle Armor
+* Ossluk's Gloves
+* Vao Armband
+
+*******************************************************************************/
+
+/*******************************************************************************
+	Unique Item Category Bitmasks
+********************************************************************************
+
+* 0 Robe - Jedi                         = 0x00000001
+* 1 Robe - Sith                         = 0x00000002
+* 2 Weapon/Armor/Equipment - Jedi       = 0x00000004
+* 3 Weapon/Armor/Equipment - Sith       = 0x00000008
+* 4 Weapon/Armor/Equipment - Hero       = 0x00000010
+* 5 Weapon/Armor/Equipment - Underworld = 0x00000020
+
+*******************************************************************************/
+
+
+////////////////////////////////////////////////////////////////////////////////
+//	TYPES
+////////////////////////////////////////////////////////////////////////////////
+
+struct tLootGlobals {
+	int arms;
+	int equip;
+	int robes;
+};
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -181,18 +244,19 @@ Robes - LOOT_U_ROBES
 
 // Utility Functions
 int LOOT_D(int nItemLevel,);
+int LOOT_GetGlobalBitmask(string sGlobal);
+void LOOT_SetGlobalBitmask(string sGlobal, int nValue);
+int LOOT_CountBits(int n);
+int LOOT_FindBit(int nValue, int n);
 string LOOT_Suffix(int nItemNum);
 int LOOT_IsEarlyGame();
 int LOOT_IsLateGame();
 int LOOT_IsVeryEarlyGame();
 int LOOT_HasClothes();
 int LOOT_HasRockets();
-int LOOT_UniqueItemBit(int nItemType, int nItemNum);
-string LOOT_UniqueItemTag(int nItemType, int nItemNum);
-string LOOT_UniqueGlobal(int nItemType);
-int LOOT_GetUniqueGlobalState(int nItemType);
-int LOOT_GetUniqueFound(int nItemType, int nItemNum);
-void LOOT_SetUniqueFound(int nItemType, int nItemNum, int nState);
+int LOOT_GetUniqueAvailable(int nCategoryMask, struct tLootGlobals state);
+int LOOT_IsUniqueInCategory(int nUniqueItemID, int nCategoryMask);
+string LOOT_GetUniqueItem(int nUniqueItemID);
 void LOOT_DebugItem(int nItemLevel, int nClass, int nType, int nSubtype, int nVariation, string sTemplate);
 // Specific Items
 int LOOT_GetSpecificClass(int nItemLevel);
@@ -259,6 +323,7 @@ string GetBundlePrefix(int nItemLevel, int nItemType);
 string GetTreasureBundle(int nItemLevel, int nItemType = 0);
 string GetTreasureNormal(int nItemLevel, int nItemType = 0);
 string GetTreasureRare(int nItemLevel, int nItemType = 0);
+string GetTreasureUnique(int nItemLevel, int nCategoryMask = 0xFFFFFFFF);
 // Item Placement
 void PlaceTreasureDisposable(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 900);
 void PlaceTreasure(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 0);
@@ -266,6 +331,8 @@ void PlaceCritterTreasure(object oContainer = OBJECT_SELF, int numberOfItems = 1
 void PlaceTreasureJedi(object oContainer = OBJECT_SELF, int numberOfItems = 1);
 void PlaceTreasureDroid(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 0);
 void PlaceTreasurePeragus(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 0);
+void PlaceTreasureUnique(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nCategoryMask = 0xFFFFFFFF);
+void PlaceCritterTreasureUnique(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nCategoryMask = 0xFFFFFFFF);
 void PlaceHKFactoryTreasure(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 0);
 
 
@@ -287,6 +354,77 @@ int LOOT_D(int nSize) {
 	if (nRoll <= nSize / 2)
 		nRoll += Random(nSize / 2);
 	return nRoll;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_GetLootGlobalBitmask
+	
+	Reads the global variable for a bitmask, converting the underlying signed
+	value to an unsigned value so it may used in bitwise arithmetic.
+
+	JC 2025-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+int LOOT_GetGlobalBitmask(string sGlobal) {
+	int nGlobal = GetGlobalNumber("LOOT_U_ARMS");
+	if (nGlobal < 0)
+		nGlobal += 256;
+	return nGlobal;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_SetGlobalBitmask
+	
+	Sets the global variable for a bitmask, converting the unsigned logical value
+	to the signed storage value.
+
+	JC 2025-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+void LOOT_SetGlobalBitmask(string sGlobal, int nValue) {
+	if (nValue >= 128)
+		nValue -= 256;
+	SetGlobalNumber(sGlobal, nValue);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_CountBits
+
+	Counts the number of of bits set in an integer.
+
+	JC 2025-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+int LOOT_CountBits(int n) {
+    int nCount = 0;
+    while (n) {
+        ++nCount;
+        n &= n - 1;
+    }
+    return nCount;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	LOOT_FindBit
+
+	Gets the nth bit which is set in the given value.
+	
+	- nValue: Value bits are picked from
+	- n: Ordinal of the bit to pick, starting from 1.
+	
+	Returns the position of the chosen bit, starting from the least significant.
+	- -1 if no bits in nValue are set.
+	- The last bit set if n is greater than the number of set bits in nValue.
+
+	JC 2026-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+int LOOT_FindBit(int nValue, int n) {
+	int bit = -1;
+	int i = 0;
+	while (nValue && i < n) {
+		if (nValue & 1)
+			++n;
+		nValue >>= 1;
+		++bit;
+	}
+	return bit;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -394,217 +532,161 @@ int LOOT_HasRockets() {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueItemBit
+/*	LOOT_GetUniqueAvailable
 
-	Returns bit position [0-7] for a unique item so its corresponding global can
-	be set or checked.
-
-	- nItemType: Item type (item classifications)
-	- nItemNum: Item variation number
-
-	JC 2026-12-12                                                             */
-////////////////////////////////////////////////////////////////////////////////
-int LOOT_UniqueItemBit(int nItemType, int nItemNum) {
-	switch (nItemType) {
-	// Light Armor
-	case 411: // Qel-Droma
-		return 0;
-	// Medium Armor
-	case 421:
-		switch (nItemNum) {
-		case 11: // Exar Kun
-			return 1;
-		case 15: // Jamoh Hogra
-			return 2;
-		}
-		break;
-	// Blaster Pistol
-	case 111:
-		switch (nItemNum) {
-		case 22: // Onasi
-			return 3;
-		case -1: // Onasi II
-			// Second Onasi blaster requires spooky non-existent item number
-			return 4;
-		case 30: // Freedon Nadd
-			return 5;
-		}
-		break;
-	// Melee
-	case 131: // Freyyr
-		return 6;
-	// Armband
-	case 351: // Vao
-		return 1;
-	// Belt
-	case 311: // Qel-Droma
-		return 0;
-	// Gloves
-	case 321: // Ossuk
-		return 2;
-	// Headgear
-	case 331:
-		switch (nItemNum) {
-		case 25: // Saresh
-			return 3;
-		case 26: // Bindo
-			return 4;
-		}
-		break;
-	// Upgrade - Lightsaber - Power Crystal
-	case 244: // Solari
-		return 5;
-	// Robes
-	case 441:
-		switch (nItemNum) {
-		case 23: // Arca
-			return 0;
-		case 24: // Aleema
-			return 1;
-		case 25: // Sylvar
-			return 2;
-		case 26: // Malak
-			return 3;
-		case 27: // Jolee
-			return 4;
-		case 28: // Thon
-			return 5;
-		case 29: // Crado
-			return 6;
-		case 30: // Nomi
-			return 7;
-		}
-		break;
-	}	
-	return 0;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueItemTag
-
-	Returns the tag of a unique item.
-
-	- nItemType: Item type (item classifications)
-	- nItemNum: Item variation number
-
-	JC 2019-08-02                                                             */
-////////////////////////////////////////////////////////////////////////////////
-string LOOT_UniqueItemTag(int nItemType, int nItemNum) {
-	// Exception for Vao Armband
-	if (nItemType == 351)
-		return "a_band_x02";
-	// Exception for 2nd Onasi Blaster
-	if (nItemType == 111 && nItemNum == -1)
-		return "w_blaste_22";
-	// Otherwise, prefix + suffix
-	return GetItemPrefix(nItemType) + LOOT_Suffix(nItemNum);
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_UniqueGlobal
-
-	Returns a string for the global that keeps track of the specified unique
-	item type.
-
-	Three globals are needed to keep track of them all:
-	* LOOT_U_EQUIP - armbands, belts, headgear, and crystals
-	* LOOT_U_ARMS - weapons and armor (except for robes)
-	* LOOT_U_ROBES - robes
-
-	- nItemType: Item type (item classifications)
-
-	JC 2019-08-03                                                             */
-////////////////////////////////////////////////////////////////////////////////
-string LOOT_UniqueGlobal(int nItemType) {
-	switch (nItemType) {
-	case 441:
-		return "LOOT_U_ROBES";
-	case 111:
-	case 131:
-	case 411:
-	case 421:
-		return "LOOT_U_ARMS";
-	case 244:
-	case 311:
-	case 321:
-	case 331:
-	case 351:
-		return "LOOT_U_EQUIP";
-	}
-	return "";
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUniqueGlobalState
-
-	Returns the state of a unique item global as a 1-byte unsigned value.
-
-	- nItemType: Item type (item classifications)
-
-	JC 2026-12-12                                                             */
-////////////////////////////////////////////////////////////////////////////////
-int LOOT_GetUniqueGlobalState(int nItemType) {
-	int nGlobal = GetGlobalNumber(LOOT_UniqueGlobal(nItemType));
+	Determines which unique items are included in the specified categories and
+	are haven't been found yet.
 	
-	// 128 is stored as -128 because the underlying type is a signed 8-bit
-	// integer, so the global has to be converted first if it has a negative
-	// value
-	if (nGlobal < 0)
-		nGlobal += 256;
+	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
+	- state: Current global state
 
-	return nGlobal;
+	Returns a bitmask in the format of 0x0000AAAAEEEERRRR with bits representing
+	which unique items are available, where A = arms, E = equip, R = robes.
+
+	JC 2025-12-16                                                             */
+////////////////////////////////////////////////////////////////////////////////
+int LOOT_GetUniqueAvailable(int nCategoryMask, struct tLootGlobals state) {
+	int nResult = 0;
+	// Robe - Jedi
+	if (nCategoryMask & 0x00000001) {
+		nResult |= 0x000000FF & (~state.robes & 0x000000B5);
+	}
+	// Robe - Sith
+	if (nCategoryMask & 0x00000002) {
+		nResult |= 0x000000FF & (~state.robes & 0x0000004A);
+	}
+	// Weapon/Armor/Equipment - Jedi
+	if (nCategoryMask & 0x00000004) {
+		nResult |= (0x000000FF & (~state.equip & 0x00000039)) << 8;
+	}
+	// Weapon/Armor/Equipment - Sith
+	if (nCategoryMask & 0x00000008) {
+		nResult |= (0x000000FF & (~state.equip & 0x00000001)) << 8;
+		nResult |= (0x000000FF & (~state.arms & 0x00000013)) << 16;
+	}
+	// Weapon/Armor/Equipment - Hero
+	if (nCategoryMask & 0x00000010) {
+		nResult |= (0x000000FF & (~state.equip & 0x00000002)) << 8;
+		nResult |= (0x000000FF & (~state.arms & 0x00000050)) << 16;
+	}
+	// Weapon/Armor/Equipment - Underworld
+	if (nCategoryMask & 0x00000020) {
+		nResult |= (0x000000FF & (~state.equip & 0x00000003)) << 8;
+		nResult |= (0x000000FF & (~state.arms & 0x00000004)) << 16;
+	}
+	return nResult;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_GetUniqueFound
+/*	LOOT_IsUniqueInCategory
 
-	Checks if a unique item has already been found.
+	Checks if a unique item is included in any of the specified categories.
+	
+	- nUniqueItemID: Item to check (see unique item IDs)
+	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
+	- bValue: TRUE or FALSE
 
-	- nItemType: Item type (item classifications)
-	- nItemID: Unique item ID (unique item index)
-
-	JC 2026-12-12                                                             */
+	JC 2025-12-15                                                             */
 ////////////////////////////////////////////////////////////////////////////////
-int LOOT_GetUniqueFound(int nItemType, int nItemNum) {
-	if (LOOT_GetUniqueGlobalState(nItemType) & (1 << LOOT_UniqueItemBit(nItemType, nItemNum)))
-		return TRUE;
+int LOOT_IsUniqueInCategory(int nUniqueItemID, int nCategoryMask) {
+	switch (nUniqueItemID) {
+	case 10: // Armor - Qel-Droma
+		if (nCategoryMask & 0x00000008) return TRUE;
+		break;
+	case 11: // Armor - Exar Kun
+		if (nCategoryMask & 0x00000008) return TRUE;
+		break;
+	case 12: // Armor - Jamoh Hogra
+		if (nCategoryMask & 0x00000020) return TRUE;
+		break;
+	case 13: // Blaster - Onasi
+		if (nCategoryMask & 0x00000010) return TRUE;
+		break;
+	case 14: // Blaster - Freedon Nadd
+		if (nCategoryMask & 0x00000008) return TRUE;
+		break;
+	case 15: // Melee - Freyyr
+		if (nCategoryMask & 0x00000010) return TRUE;
+		break;
+	case 20: // Belt - Qel-Droma
+		if (nCategoryMask & 0x0000000C) return TRUE;
+		break;
+	case 21: // Armband - Vao
+		if (nCategoryMask & 0x00000030) return TRUE;
+		break;
+	case 22: // Glove - Ossluk
+		if (nCategoryMask & 0x00000020) return TRUE;
+		break;
+	case 23: // Headgear - Saresh
+		if (nCategoryMask & 0x00000004) return TRUE;
+		break;
+	case 24: // Headgear - Bindo
+		if (nCategoryMask & 0x00000004) return TRUE;
+		break;
+	case 25: // Crystal - Solari
+		if (nCategoryMask & 0x00000004) return TRUE;
+		break;
+	case 30: // Robe - Arca
+		if (nCategoryMask & 0x00000001) return TRUE;
+		break;
+	case 31: // Robe - Aleema
+		if (nCategoryMask & 0x00000002) return TRUE;
+		break;
+	case 32: // Robe - Sylvar
+		if (nCategoryMask & 0x00000001) return TRUE;
+		break;
+	case 33: // Robe - Malak
+		if (nCategoryMask & 0x00000002) return TRUE;
+		break;
+	case 34: // Robe - Jolee
+		if (nCategoryMask & 0x00000001) return TRUE;
+		break;
+	case 35: // Robe - Thon
+		if (nCategoryMask & 0x00000001) return TRUE;
+		break;
+	case 36: // Robe - Crado
+		if (nCategoryMask & 0x00000002) return TRUE;
+		break;
+	case 37: // Robe - Nomi
+		if (nCategoryMask & 0x00000001) return TRUE;
+		break;
+	}
 	return FALSE;
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_SetUniqueFound
+/*	LOOT_GetUniqueItem
 
-	Sets whether a unique item has been found.
+	Returns the template of the specified unique item.
 
-	- nItemType: Item type (item classifications)
-	- nItemID: Unique item ID (unique item index)
-	- nState: Set whether it's been found or not (TRUE or FALSE);
+	- nUniqueItemID: ID (see unique item IDs)
 
-	JC 2026-12-12                                                             */
+	JC 2026=16=15                                                             */
 ////////////////////////////////////////////////////////////////////////////////
-void LOOT_SetUniqueFound(int nItemType, int nItemNum, int nState) {
-	string sGlobal = LOOT_UniqueGlobal(nItemType);
-	int nGlobal = GetGlobalNumber(sGlobal);
-	int nMask = 1 << LOOT_UniqueItemBit(nItemType, nItemNum);
-	
-	// Convert to unsigned
-	if (nGlobal < 0)
-		nGlobal += 256;
-		
-	// 2 Onasi Blasters are permitted
-	if (nItemType == 111 && (nGlobal & nMask))
-		nMask <<= 1;
-
-	if (nState)
-		nGlobal |= nMask;
-	else
-		nGlobal &= ~nMask & 0x000000FF;
-	
-	// Convert back to signed 
-	if (nGlobal > 128)
-		nGlobal -= 256;
-	
-	SetGlobalNumber(sGlobal, nGlobal);
+string LOOT_GetUniqueItem(int nUniqueItemID) {
+	switch (nUniqueItemID) {
+	case 10: return "a_light_x15";  // Ulic Qel-Droma's Mesh Suit
+	case 11: return "a_medium_x11"; // Exar Kun's Light Battle Suit
+	case 12: return "a_medium_x15"; // Jamoh Hogra's Battle Armor
+	case 13: return "w_blaste_x22"; // Onasi Blaster
+	case 14: return "w_blaste_x30"; // Freedon Nadd's Blaster
+	case 15: return "w_melee_x30";  // Freyyr's Warblade
+	case 20: return "a_belt_x27";   // Qel-Droma Belt
+	case 21: return "a_band_x02";   // Vao Armband
+	case 22: return "a_gloves_x27";   // Ossluk's Gloves
+	case 23: return "a_helmet_x25";   // Circlet of Saresh
+	case 24: return "a_helmet_x26";   // Bindo's Band
+	case 25: return "u_l_crys_21";   // Solari Crystal
+	case 30: return "a_robe_x23";   // Arca Jeth's Robe
+	case 31: return "a_robe_x24";   // Aleema Keto's Robe
+	case 32: return "a_robe_x25";   // Sylvar's Robe
+	case 33: return "a_robe_x26";   // Darth Malak's Armor
+	case 34: return "a_robe_x27";   // Jolee's Robe
+	case 35: return "a_robe_x28";   // Thon's Robe
+	case 36: return "a_robe_x29";   // Crado's Robe
+	case 37: return "a_robe_x30";   // Nomi's Robe
+	}
+	return "";
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -3755,6 +3837,58 @@ string GetTreasureRare(int nItemLevel, int nItemType) {
 	return GetTreasureSpecific(nItemLevel + 5, nItemType);
 }
 
+////////////////////////////////////////////////////////////////////////////////
+/*	GetTreasureUnique
+
+	Gets a unique item which has not yet been found and is included in the
+	specified categories.
+	
+	Falls back to a rare item if no unique item is available.
+	
+	- nItemLevel: Item level determining the quality of the items we can get
+	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
+	
+	Returns the item template.
+
+	JC 2026-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+string GetTreasureUnique(int nItemLevel, int nCategoryMask) {
+	struct tLootGlobals state;
+	state.robes = LOOT_GetGlobalBitmask("LOOT_U_ROBES");
+	state.equip = LOOT_GetGlobalBitmask("LOOT_U_EQUIP");
+	state.arms = LOOT_GetGlobalBitmask("LOOT_U_ARMS");
+	
+	int nAvailableMask = LOOT_GetUniqueAvailable(nCategoryMask, state);
+	
+	if (nAvailableMask) {
+		int bit = LOOT_FindBit(nAvailableMask, Random(LOOT_CountBits(nAvailableMask)) + 1);
+		// Robe
+		if (bit < 8) {
+			LOOT_SetGlobalBitmask("LOOT_U_ROBES", state.robes | (1 << bit));
+			return LOOT_GetUniqueItem(10 + bit);
+		}
+		// Equip
+		else if (bit < 16) {
+			bit -= 8;
+			LOOT_SetGlobalBitmask("LOOT_U_EQUIP", state.equip | (1 << bit));
+			return LOOT_GetUniqueItem(20 + bit);
+		}
+		// Arms
+		else {
+			bit -= 16;
+			LOOT_SetGlobalBitmask("LOOT_U_ARMS", state.arms | (1 << bit));
+			return LOOT_GetUniqueItem(30 + bit);
+		}
+	}
+		
+	// If only robes were requested, keep only robes
+	if (nCategoryMask & 0xFFFFFFFC == 0) {
+		return GetTreasureRare(nItemLevel, 441);
+	}
+	// Default to generic rare item
+	return GetTreasureRare(nItemLevel);
+}
+
 
 ////////////////////////////////////////////////////////////////////////////////
 //	ITEM PLACEMENT
@@ -3769,7 +3903,7 @@ string GetTreasureRare(int nItemLevel, int nItemType) {
 	- numberOfItems: Number of items to place
 	- nItemType: Type of item (item classifications, disposables only)
 
-	JC 2024-05-19                                                             */
+	JC 2026-12-15                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType) {
 	int nPCLevel = GetGlobalNumber("G_PC_LEVEL");
@@ -3784,8 +3918,7 @@ void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType
 		nItemLevel = nPCLevel + Random(6) - 4;
 		if (nItemLevel < 1)
 			nItemLevel = 1;
-		// Loop for all items
-		for( i = 1; i <= numberOfItems; ++i ) {
+		for (i = 0; i < numberOfItems; ++i) {
 			sItem = GetTreasureBundle(nItemLevel, nItemType);
 			nItemQuantity = 1; // default to 1
 			// Parse the treasure blob to separate the template and quantity
@@ -3809,22 +3942,21 @@ void PlaceTreasureDisposable(object oContainer, int numberOfItems, int nItemType
 	- numberOfItems: Number of items to place
 	- nItemType: Type of item (item classifications)
 
-	JC 2021-01-16                                                             */
+	JC 2026-12-15                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 	int nPCLevel = GetGlobalNumber("G_PC_LEVEL");
-	if (nPCLevel == 1)
+	if (nPCLevel < 2)
 		nPCLevel = 2; // Increases variety of items found at level 1
 	int nRoll;
 	string sItem;
 	int nItemLevel;
 	int nItemQuantity;
-	int nAlignment;
 	int i;
 	int j;		
 	if (!GetLocalBoolean(oContainer, 57)) {
 		SetLocalBoolean(OBJECT_SELF, 57, TRUE);
-		for( i = 1; i <= numberOfItems; ++i ) {
+		for (i = 0; i < numberOfItems; ++i) {
 			// Item level is based on the player's current level
 			nItemLevel = nPCLevel + Random(8) - 5;
 			if (nItemLevel < 1)
@@ -3875,10 +4007,11 @@ void PlaceTreasure(object oContainer, int numberOfItems, int nItemType) {
 	- numberOfItems: Number of items to place
 	- nItemType: Type of item (item classifications)
 
-	JC 2021-01-16                                                             */
+	JC 2026-12-15                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
-	object oContainer = OBJECT_SELF;
+    // I think this was a bug...
+	// object oContainer = OBJECT_SELF; 
 	int nPCLevel = GetGlobalNumber("G_PC_LEVEL");
 	// Increase variety of items found at level 1
 	if (nPCLevel == 1)
@@ -3889,7 +4022,7 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 	int nItemQuantity;
 	int i;
 	int j;
-	for( i = 1; i <= numberOfItems; ++i ) {
+	for (i = 0; i < numberOfItems; ++i) {
 		// Item level is based on the player's current level
 		nItemLevel = nPCLevel + Random(8) - 5;
 		if (nItemLevel < 1)
@@ -3943,13 +4076,13 @@ void PlaceCritterTreasure(object oContainer, int numberOfItems, int nItemType) {
 	- oContainer: Object to contain the loot
 	- numberOfItems: Number of items to place
 
-	JC 2019-08-01                                                             */
+	JC 2026-12-15                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceTreasureJedi(object oContainer, int numberOfItems) {
 	int nRoll;
 	int nItemType;
 	int i;
-	for( i = 1; i <= numberOfItems; ++i ) {
+	for (i = 0; i < numberOfItems; ++i) {
 		// Increase chance of rare items for Jedi loot
 		IncrementGlobalNumber("000_RareItemChance", 3);		
 		// Roll for item type
@@ -4041,6 +4174,56 @@ void PlaceTreasurePeragus(object oContainer, int numberOfItems, int nItemType) {
 			IncrementGlobalNumber("000_RareItemChance", 3);
 			PlaceTreasureDisposable(oContainer, numberOfItems); // Disposables
 		}
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	PlaceTreasureUnique
+
+	Places unique treasure in a container.
+	
+	Falls back to rare treasure if 
+
+	- oContainer: Object to contain the loot
+	- numberOfItems: Number of items to place
+	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
+
+	JC 2026-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+void PlaceTreasureUnique(object oContainer, int numberOfItems, int nCategoryMask) {
+	int nItemLevel = GetGlobalNumber("G_PC_LEVEL");
+	
+	int i;
+	for (i = 0; i < numberOfItems; ++i) {
+		CreateItemOnObject(GetTreasureUnique(nItemLevel, nCategoryMask), oContainer);
+	}
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	PlaceCritterTreasureUnique
+
+	Places unique treasure on a creature.
+
+	- oContainer: Object to contain the loot
+	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
+	- numberOfItems: Number of items to place
+
+	JC 2026-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+void PlaceCritterTreasureUnique(object oContainer, int numberOfItems, int nCategoryMask) {
+	int nItemLevel = GetGlobalNumber("G_PC_LEVEL");
+	
+	// If both robe types are specified, restrict based on creature alignment
+	if (nCategoryMask & 0x00000003 == 0x00000003) {
+		if (GetGoodEvilValue(oContainer) < 50)
+			nCategoryMask &= 0xFFFFFFFE;
+		else
+			nCategoryMask &= 0xFFFFFFFD;
+	}
+	
+	int i;
+	for (i = 0; i < numberOfItems; ++i) {
+		CreateItemOnObject(GetTreasureUnique(nItemLevel, nCategoryMask), oContainer);
 	}
 }
 
