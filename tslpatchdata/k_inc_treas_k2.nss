@@ -4,6 +4,9 @@
 	k_inc_treas_k2
 
 	Header file for random loot.
+	
+	Identifiers starting with "LOOT_" are intended for internal use only.
+	
 	                                                                          */
 ////////////////////////////////////////////////////////////////////////////////
 #include "k_inc_q_crystal"
@@ -13,9 +16,20 @@
 //	CONFIGURATION
 ////////////////////////////////////////////////////////////////////////////////
 
-// Sets how many saber colors to add to the original 10. This will support mods
-// that add extra colors as long as they stick to the existing naming scheme.
-int EXTRA_SABER_COLORS = 0;
+// Sets how many lightsaber colors to add to the original 10. This will support
+// mods that add extra colors as long as they stick to the existing naming
+// scheme.
+int LOOT_EXTRA_SABER_COLORS = 0;
+
+// Sets how the minimum amount of unique item drops the player can expect. After
+// that number is reached, code may roll for a chance to drop a unique item
+// instead of guaranteeing one.
+int LOOT_MINIMUM_UNIQUE_DROPS = 10;
+
+// Sets how many of each unique item type. Max value is 8.
+int LOOT_UNIQUE_COUNT_ARMS = 6;
+int LOOT_UNIQUE_COUNT_EQUIP = 6;
+int LOOT_UNIQUE_COUNT_ROBES = 8;
 
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -145,7 +159,7 @@ int EXTRA_SABER_COLORS = 0;
 	Unique Item IDs
 ********************************************************************************
 
-Weapons & Armor - LOOT_U_ARMS
+Weapons & Armor - LOOT_ARMS
 * 10 Ulic Qel-Droma's Mesh Suit
 * 11 Exar Kun's Light Battle Suit
 * 12 Jamoh Hogra's Battle Armor
@@ -153,7 +167,7 @@ Weapons & Armor - LOOT_U_ARMS
 * 14 Freedon Nadd's Blaster
 * 15 Freyyr's Warblade
 
-Equipment - LOOT_U_EQUIP
+Equipment - LOOT_EQUIP
 * 20 Qel-Droma Belt
 * 21 Vao Armband
 * 22 Ossluk's Gloves
@@ -161,7 +175,7 @@ Equipment - LOOT_U_EQUIP
 * 24 Bindo's Band
 * 25 Solari Crystal
 
-Robes - LOOT_U_ROBES
+Robes - LOOT_ROBES
 * 30 Arca Jeth's Robe
 * 31 Aleema Keto's Robe
 * 32 Sylvar's Robe
@@ -177,36 +191,36 @@ Robes - LOOT_U_ROBES
 	Unique Item Categories
 ********************************************************************************
 
-ROBE - JEDI
+JEDI ROBE
 * Arca Jeth's Robe
 * Sylvar's Robe
 * Jolee's Robe
 * Thon's Robe
 * Nomi's Robe
 
-ROBE - SITH
+SITH ROBE
 * Aleema Keto's Robe
 * Darth Malak's Armor
 * Crado's Robe
 
-WEAPON/ARMOR/EQUIPMENT - JEDI
+JEDI GEAR
 * Qel-Droma Belt
 * Circlet of Saresh
 * Bindo's Band
 * Solari Crystal
 
-WEAPON/ARMOR/EQUIPMENT - SITH
+SITH GEAR
 * Ulic Qel-Droma's Mesh Suit
 * Exar Kun's Light Battle Suit
 * Qel-Droma Belt
 * Freedon Nadd's Blaster
 
-WEAPON/ARMOR/EQUIPMENT - HERO
+HERO GEAR
 * Onasi Blaster
 * Freyyr's Warblade
 * Vao Armband
 
-WEAPON/ARMOR/EQUIPMENT - UNDERWORLD
+UNDERWORLD GEAR
 * Jamoh Hogra's Battle Armor
 * Ossluk's Gloves
 * Vao Armband
@@ -217,12 +231,12 @@ WEAPON/ARMOR/EQUIPMENT - UNDERWORLD
 	Unique Item Category Bitmasks
 ********************************************************************************
 
-* 0 Robe - Jedi                         = 0x00000001
-* 1 Robe - Sith                         = 0x00000002
-* 2 Weapon/Armor/Equipment - Jedi       = 0x00000004
-* 3 Weapon/Armor/Equipment - Sith       = 0x00000008
-* 4 Weapon/Armor/Equipment - Hero       = 0x00000010
-* 5 Weapon/Armor/Equipment - Underworld = 0x00000020
+* 0 Jedi Robe       = 0x00000001
+* 1 Sith Robe       = 0x00000002
+* 2 Jedi Gear       = 0x00000004
+* 3 Sith Gear       = 0x00000008
+* 4 Hero Gear       = 0x00000010
+* 5 Underworld Gear = 0x00000020
 
 *******************************************************************************/
 
@@ -231,7 +245,7 @@ WEAPON/ARMOR/EQUIPMENT - UNDERWORLD
 //	TYPES
 ////////////////////////////////////////////////////////////////////////////////
 
-struct tLootGlobals {
+struct tTreasureGlobals {
 	int arms;
 	int equip;
 	int robes;
@@ -243,19 +257,21 @@ struct tLootGlobals {
 ////////////////////////////////////////////////////////////////////////////////
 
 // Utility Functions
-int LOOT_D(int nItemLevel,);
+object GetRandomObjectByTag(string sTag);
+struct tTreasureGlobals GetTreasureGlobals();
+int IsEarlyGame();
+int IsLateGame();
+int IsVeryEarlyGame();
+int ShouldUniqueTreasureDrop(struct tTreasureGlobals state);
+int LOOT_D(int nSize);
 int LOOT_GetGlobalBitmask(string sGlobal);
 void LOOT_SetGlobalBitmask(string sGlobal, int nValue);
 int LOOT_CountBits(int n);
 int LOOT_FindBit(int nValue, int n);
 string LOOT_Suffix(int nItemNum);
-int LOOT_IsEarlyGame();
-int LOOT_IsLateGame();
-int LOOT_IsVeryEarlyGame();
 int LOOT_HasClothes();
 int LOOT_HasRockets();
-int LOOT_GetUniqueAvailable(int nCategoryMask, struct tLootGlobals state);
-int LOOT_IsUniqueInCategory(int nUniqueItemID, int nCategoryMask);
+int LOOT_GetUniqueAvailable(int nCategoryMask, struct tTreasureGlobals state);
 string LOOT_GetUniqueItem(int nUniqueItemID);
 void LOOT_DebugItem(int nItemLevel, int nClass, int nType, int nSubtype, int nVariation, string sTemplate);
 // Specific Items
@@ -333,12 +349,107 @@ void PlaceTreasureDroid(object oContainer = OBJECT_SELF, int numberOfItems = 1, 
 void PlaceTreasurePeragus(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 0);
 void PlaceTreasureUnique(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nCategoryMask = 0xFFFFFFFF);
 void PlaceCritterTreasureUnique(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nCategoryMask = 0xFFFFFFFF);
-void PlaceHKFactoryTreasure(object oContainer = OBJECT_SELF, int numberOfItems = 1, int nItemType = 0);
 
 
 ////////////////////////////////////////////////////////////////////////////////
 //	UTILITY FUNCTIONS
 ////////////////////////////////////////////////////////////////////////////////
+
+////////////////////////////////////////////////////////////////////////////////
+/*	GetRandomObjectByTag
+	
+	Picks a random object from all objects in the area with the specified tag.
+	
+	- sTag: Object tag
+
+	JC 2026-12-17                                                             */
+////////////////////////////////////////////////////////////////////////////////
+object GetRandomObjectByTag(string sTag) {
+	int nCount = 0;
+	int i = 0;
+	object obj = GetObjectByTag(sTag);
+	while (GetIsObjectValid(obj)) {
+		++nCount;
+		obj = GetObjectByTag(sTag, ++i);
+	}
+	return GetObjectByTag(sTag, Random(nCount));
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	GetTreasureGlobals
+
+	Gets a struct containing the global bitmasks for unique items.
+
+	JC 2025-12-16                                                             */
+////////////////////////////////////////////////////////////////////////////////
+struct tTreasureGlobals GetTreasureGlobals() {
+	struct tTreasureGlobals state;
+	state.robes = LOOT_GetGlobalBitmask("LOOT_ROBES");
+	state.equip = LOOT_GetGlobalBitmask("LOOT_EQUIP");
+	state.arms = LOOT_GetGlobalBitmask("LOOT_ARMS");
+	return state;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	IsEarlyGame
+
+	Checks whether it's early in the game (before escaping Telos).
+
+	JC 2025-08-26                                                      */
+////////////////////////////////////////////////////////////////////////////////
+int IsEarlyGame() {
+	if (GetGlobalNumber("262_Escape_Telos") > 0)
+		return FALSE;
+	return TRUE;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	IsLateGame
+
+	Checks whether it's late in the game (from Battle of Telos on).
+
+	JC 2025-08-26                                                      */
+////////////////////////////////////////////////////////////////////////////////
+int IsLateGame() {
+	if (GetGlobalBoolean("221_FIRST_ENTER"))
+		return TRUE;
+	return FALSE;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	IsVeryEarlyGame
+
+	Checks whether it's very early in the game (before escaping Peragus).
+
+	JC 2025-08-26                                                      */
+////////////////////////////////////////////////////////////////////////////////
+int IsVeryEarlyGame() {
+	if (GetGlobalBoolean("201_FIRST_ENTER"))
+		return FALSE;
+	return TRUE;
+}
+
+////////////////////////////////////////////////////////////////////////////////
+/*	ShouldUniqueTreasureDrop
+
+	Checks if a unique item should be created by the calling code.
+	
+	Returns true until the player triggers the minimum number of unique item
+	drops. After that, returns true 1 in 3 times.
+
+	JC 2025-12-20                                                             */
+////////////////////////////////////////////////////////////////////////////////
+int ShouldUniqueTreasureDrop(struct tTreasureGlobals state) {
+	int nCount = LOOT_UNIQUE_COUNT_ARMS
+		+ LOOT_UNIQUE_COUNT_EQUIP
+		+ LOOT_UNIQUE_COUNT_ROBES
+		- LOOT_CountBits(LOOT_GetUniqueAvailable(0xFFFFFFFF, state));
+	if (nCount < LOOT_MINIMUM_UNIQUE_DROPS)
+		return TRUE;
+	if (Random(3) == 0)
+		return TRUE;
+	return FALSE;
+}
 
 ////////////////////////////////////////////////////////////////////////////////
 /*	LOOT_D
@@ -365,7 +476,7 @@ int LOOT_D(int nSize) {
 	JC 2025-12-17                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetGlobalBitmask(string sGlobal) {
-	int nGlobal = GetGlobalNumber("LOOT_U_ARMS");
+	int nGlobal = GetGlobalNumber(sGlobal);
 	if (nGlobal < 0)
 		nGlobal += 256;
 	return nGlobal;
@@ -453,45 +564,6 @@ string LOOT_Suffix(int nItemNum) {
 }
 
 ////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsEarlyGame
-
-	Checks whether it's early in the game (before escaping Telos).
-
-	JC 2025-08-26                                                      */
-////////////////////////////////////////////////////////////////////////////////
-int LOOT_IsEarlyGame() {
-	if (GetGlobalNumber("262_Escape_Telos") > 0)
-		return FALSE;
-	return TRUE;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsLateGame
-
-	Checks whether it's late in the game (from Battle of Telos on).
-
-	JC 2025-08-26                                                      */
-////////////////////////////////////////////////////////////////////////////////
-int LOOT_IsLateGame() {
-	if (GetGlobalBoolean("221_FIRST_ENTER"))
-		return TRUE;
-	return FALSE;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsVeryEarlyGame
-
-	Checks whether it's very early in the game (before escaping Peragus).
-
-	JC 2025-08-26                                                      */
-////////////////////////////////////////////////////////////////////////////////
-int LOOT_IsVeryEarlyGame() {
-	if (GetGlobalBoolean("201_FIRST_ENTER"))
-		return FALSE;
-	return TRUE;
-}
-
-////////////////////////////////////////////////////////////////////////////////
 /*	LOOT_HasClothes
 
 	Checks whether the player has access to clothes.
@@ -543,115 +615,43 @@ int LOOT_HasRockets() {
 	Returns a bitmask in the format of 0x0000AAAAEEEERRRR with bits representing
 	which unique items are available, where A = arms, E = equip, R = robes.
 
-	JC 2025-12-16                                                             */
+	JC 2025-12-20                                                             */
 ////////////////////////////////////////////////////////////////////////////////
-int LOOT_GetUniqueAvailable(int nCategoryMask, struct tLootGlobals state) {
+int LOOT_GetUniqueAvailable(int nCategoryMask, struct tTreasureGlobals state) {
 	int nResult = 0;
-	// Robe - Jedi
+	// Jedi Robe
 	if (nCategoryMask & 0x00000001) {
-		nResult |= 0x000000FF & (~state.robes & 0x000000B5);
+		nResult |= ~state.robes & 0x000000B5;
 	}
-	// Robe - Sith
+	// Sith Robe
 	if (nCategoryMask & 0x00000002) {
-		nResult |= 0x000000FF & (~state.robes & 0x0000004A);
+		nResult |= ~state.robes & 0x0000004A;
 	}
-	// Weapon/Armor/Equipment - Jedi
+	// Jedi Gear
 	if (nCategoryMask & 0x00000004) {
-		nResult |= (0x000000FF & (~state.equip & 0x00000039)) << 8;
+		nResult |= (~state.equip & 0x00000039) << 8;
 	}
-	// Weapon/Armor/Equipment - Sith
+	// Sith Gear
 	if (nCategoryMask & 0x00000008) {
-		nResult |= (0x000000FF & (~state.equip & 0x00000001)) << 8;
-		nResult |= (0x000000FF & (~state.arms & 0x00000013)) << 16;
+		nResult |= (~state.equip & 0x00000001) << 8;
+		nResult |= (~state.arms & 0x00000013) << 16;
 	}
-	// Weapon/Armor/Equipment - Hero
+	// Hero Gear
 	if (nCategoryMask & 0x00000010) {
-		nResult |= (0x000000FF & (~state.equip & 0x00000002)) << 8;
-		nResult |= (0x000000FF & (~state.arms & 0x00000050)) << 16;
+		nResult |= (~state.equip & 0x00000002) << 8;
+		nResult |= (~state.arms & 0x00000028) << 16;
 	}
-	// Weapon/Armor/Equipment - Underworld
+	// Underworld Gear
 	if (nCategoryMask & 0x00000020) {
-		nResult |= (0x000000FF & (~state.equip & 0x00000003)) << 8;
-		nResult |= (0x000000FF & (~state.arms & 0x00000004)) << 16;
+		nResult |= (~state.equip & 0x00000006) << 8;
+		nResult |= (~state.arms & 0x00000004) << 16;
 	}
-	return nResult;
-}
-
-////////////////////////////////////////////////////////////////////////////////
-/*	LOOT_IsUniqueInCategory
-
-	Checks if a unique item is included in any of the specified categories.
-	
-	- nUniqueItemID: Item to check (see unique item IDs)
-	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
-	- bValue: TRUE or FALSE
-
-	JC 2025-12-15                                                             */
-////////////////////////////////////////////////////////////////////////////////
-int LOOT_IsUniqueInCategory(int nUniqueItemID, int nCategoryMask) {
-	switch (nUniqueItemID) {
-	case 10: // Armor - Qel-Droma
-		if (nCategoryMask & 0x00000008) return TRUE;
-		break;
-	case 11: // Armor - Exar Kun
-		if (nCategoryMask & 0x00000008) return TRUE;
-		break;
-	case 12: // Armor - Jamoh Hogra
-		if (nCategoryMask & 0x00000020) return TRUE;
-		break;
-	case 13: // Blaster - Onasi
-		if (nCategoryMask & 0x00000010) return TRUE;
-		break;
-	case 14: // Blaster - Freedon Nadd
-		if (nCategoryMask & 0x00000008) return TRUE;
-		break;
-	case 15: // Melee - Freyyr
-		if (nCategoryMask & 0x00000010) return TRUE;
-		break;
-	case 20: // Belt - Qel-Droma
-		if (nCategoryMask & 0x0000000C) return TRUE;
-		break;
-	case 21: // Armband - Vao
-		if (nCategoryMask & 0x00000030) return TRUE;
-		break;
-	case 22: // Glove - Ossluk
-		if (nCategoryMask & 0x00000020) return TRUE;
-		break;
-	case 23: // Headgear - Saresh
-		if (nCategoryMask & 0x00000004) return TRUE;
-		break;
-	case 24: // Headgear - Bindo
-		if (nCategoryMask & 0x00000004) return TRUE;
-		break;
-	case 25: // Crystal - Solari
-		if (nCategoryMask & 0x00000004) return TRUE;
-		break;
-	case 30: // Robe - Arca
-		if (nCategoryMask & 0x00000001) return TRUE;
-		break;
-	case 31: // Robe - Aleema
-		if (nCategoryMask & 0x00000002) return TRUE;
-		break;
-	case 32: // Robe - Sylvar
-		if (nCategoryMask & 0x00000001) return TRUE;
-		break;
-	case 33: // Robe - Malak
-		if (nCategoryMask & 0x00000002) return TRUE;
-		break;
-	case 34: // Robe - Jolee
-		if (nCategoryMask & 0x00000001) return TRUE;
-		break;
-	case 35: // Robe - Thon
-		if (nCategoryMask & 0x00000001) return TRUE;
-		break;
-	case 36: // Robe - Crado
-		if (nCategoryMask & 0x00000002) return TRUE;
-		break;
-	case 37: // Robe - Nomi
-		if (nCategoryMask & 0x00000001) return TRUE;
-		break;
-	}
-	return FALSE;
+	// Exclude higher bits for items which don't exist.
+	return nResult & (
+	    ((1 << LOOT_UNIQUE_COUNT_ROBES) - 1)
+	 | (((1 << LOOT_UNIQUE_COUNT_EQUIP) - 1) << 8)
+	 | (((1 << LOOT_UNIQUE_COUNT_ARMS)  - 1) << 16)
+	);
 }
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -677,14 +677,14 @@ string LOOT_GetUniqueItem(int nUniqueItemID) {
 	case 23: return "a_helmet_x25";   // Circlet of Saresh
 	case 24: return "a_helmet_x26";   // Bindo's Band
 	case 25: return "u_l_crys_21";   // Solari Crystal
-	case 30: return "a_robe_x23";   // Arca Jeth's Robe
-	case 31: return "a_robe_x24";   // Aleema Keto's Robe
-	case 32: return "a_robe_x25";   // Sylvar's Robe
-	case 33: return "a_robe_x26";   // Darth Malak's Armor
-	case 34: return "a_robe_x27";   // Jolee's Robe
-	case 35: return "a_robe_x28";   // Thon's Robe
-	case 36: return "a_robe_x29";   // Crado's Robe
-	case 37: return "a_robe_x30";   // Nomi's Robe
+	case 30: return "a_robe_23";   // Arca Jeth's Robe
+	case 31: return "a_robe_24";   // Aleema Keto's Robe
+	case 32: return "a_robe_25";   // Sylvar's Robe
+	case 33: return "a_robe_26";   // Darth Malak's Armor
+	case 34: return "a_robe_27";   // Jolee's Robe
+	case 35: return "a_robe_28";   // Thon's Robe
+	case 36: return "a_robe_29";   // Crado's Robe
+	case 37: return "a_robe_30";   // Nomi's Robe
 	}
 	return "";
 }
@@ -731,7 +731,7 @@ int LOOT_GetSpecificClass(int nItemLevel) {
 	int nItemType;
 	// Player shouldn't find armor early on when they're meant to be naked, but
 	// should be more likely to get armor later on Peragus to compensate
-	if (LOOT_IsVeryEarlyGame()) {
+	if (IsVeryEarlyGame()) {
 		if (LOOT_HasClothes()) {
 			nItemType = 100 * ((Random(9) / 2) + 1);
 			if (nItemType > 400)
@@ -768,7 +768,7 @@ int LOOT_GetSpecificType(int nItemLevel, int nItemClass) {
 		return LOOT_GetWeaponType();
 	case 200: // Upgrades
 		// Restrict lightsaber upgrades
-		if (LOOT_IsEarlyGame())
+		if (IsEarlyGame())
 			return LOOT_GetUpgradeType(1);
 		return LOOT_GetUpgradeType(0);
 	case 300: // Equipment
@@ -1316,7 +1316,7 @@ int LOOT_GetSaberSubtype() {
 	The colors are grouped into two categories:
 	* COMMON (blue, red, green, yellow, violet)
 	* RARE (cyan, silver, orange, viridian, and any additional colors added with
-		   EXTRA_SABER_COLORS)
+		   LOOT_EXTRA_SABER_COLORS)
 	Additionally, violet is considered semi-rare.
 
 	Colors may be randomly chosen with one of four algorithms:
@@ -1369,14 +1369,14 @@ int LOOT_GetSaberColor(int nItemLevel, int nColorType) {
 	}
 	// Rare
 	else if (nColorType == 2) {
-		if (EXTRA_SABER_COLORS > 0)
-			nColor = Random(4 + EXTRA_SABER_COLORS) + 7;
+		if (LOOT_EXTRA_SABER_COLORS > 0)
+			nColor = Random(4 + LOOT_EXTRA_SABER_COLORS) + 7;
 		else
 			nColor = Random(4) + 8;
 	}
 	// Uniform
 	else {
-		nColor = Random(10 + EXTRA_SABER_COLORS) + 1;
+		nColor = Random(10 + LOOT_EXTRA_SABER_COLORS) + 1;
 		
 		// No #6 (Malak's saber).
 		if (nColor >= 6) {
@@ -1846,7 +1846,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 
 		case 3: // Stealth Field Generator
 			// No stealth belts on Peragus, to make the one in the security locker matter
-			if (LOOT_IsVeryEarlyGame()) {
+			if (IsVeryEarlyGame()) {
 				nItemNum = Random(2) + 1;
 			}
 			else if (nItemLevel >= 6) {
@@ -1870,7 +1870,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 		
 		case 6: // Aratech SD Belt
 			// No stealth belts on Peragus, to make the one in the security locker matter
-			if (LOOT_IsVeryEarlyGame()) {
+			if (IsVeryEarlyGame()) {
 				nItemNum = Random(4) + 1;
 				if (nItemNum >= 3)
 					nItemNum += 1;
@@ -1901,7 +1901,7 @@ int LOOT_GetBeltNum(int nItemLevel) {
 		
 		case 10: // Exchange Shadow Caster
 			// No stealth belts on Peragus, to make the one in the security locker matter
-			if (LOOT_IsVeryEarlyGame()) {
+			if (IsVeryEarlyGame()) {
 				nItemNum = Random(7) + 1;
 				if (nItemNum >= 3)
 					nItemNum += 1;
@@ -2052,7 +2052,7 @@ int LOOT_GetHeadgearNum(int nItemLevel) {
 			break;
 
 		case 2: // No Breath Mask on Peragus, to make the one in the dormitory matter
-			if (LOOT_IsVeryEarlyGame()) {
+			if (IsVeryEarlyGame()) {
 				nRoll = LOOT_D(nItemLevel - 1);
 				if (nRoll >= 2)
 					nRoll += 1;
@@ -2186,7 +2186,7 @@ int LOOT_GetImplantNum(int nItemLevel) {
 ////////////////////////////////////////////////////////////////////////////////
 int LOOT_GetArmorType() {
 	// No Jedi robes on Peragus
-	if ( LOOT_IsVeryEarlyGame())
+	if ( IsVeryEarlyGame())
 		return 400 + 10 * (Random(3) + 1);
 	return 400 + 10 * (Random(4) + 1);
 }
@@ -2347,15 +2347,15 @@ int LOOT_GetRobeNum(int nItemLevel) {
 	if (nItemLevel < 1)
 		nItemLevel = 1;
 	
-	// Robes have 30 variations
 	int nRoll = LOOT_D(nItemLevel);
 	int nItemNum = 0;
 	
-	// Replacement table for if a better version of what we rolled is available
+	// Replacement table for if a better versiosn of what we rolled is available
 	do {
 		switch (nRoll) {
 		case 1: // No clothing ever
-			nRoll = 2;
+			nRoll += d6();
+			break;
 		case 2: // Padawan --> Jedi
 			if (nItemLevel >= 8)
 				nRoll = 8;
@@ -2898,7 +2898,7 @@ int LOOT_GetDroidDeviceNum(int nItemLevel) {
 int GetDisposableType() {
 	int nRange;
 	// Limited selection early on (no skill items or grenades)
-	if (LOOT_IsVeryEarlyGame())
+	if (IsVeryEarlyGame())
 		nRange = 6;
 	else if (LOOT_HasRockets())
 		nRange = 9;
@@ -3622,7 +3622,7 @@ string GetTreasureSpecific(int nItemLevel, int nItemType) {
 	}
 	int nItemVariation = LOOT_GetSpecificVariation(nItemLevel, nItemType);
 	string sTemplate = GetItemPrefix(nItemType) + LOOT_Suffix(nItemVariation);
-	LOOT_DebugItem(nItemLevel, class, type, subtype, nItemVariation, sTemplate);
+	// LOOT_DebugItem(nItemLevel, class, type, subtype, nItemVariation, sTemplate);
 	return sTemplate;
 }
 
@@ -3642,7 +3642,7 @@ string GetTreasureSpecific(int nItemLevel, int nItemType) {
 ////////////////////////////////////////////////////////////////////////////////
 string GetBundlePrefix(int nItemLevel, int nItemType) {
 	// Limited selection late in the game
-	if (LOOT_IsLateGame())
+	if (IsLateGame())
 		nItemType = LOOT_GetDisposableLateGame(nItemLevel);
 	// Legacy support to filter out scrubbed rocket IDs, just in case
 	if (nItemType >= 992 && nItemType <= 995)
@@ -3792,7 +3792,7 @@ string GetTreasureBundle(int nItemLevel, int nItemType) {
 	if (nItemLevel > 30)
 		nItemLevel = 30;
 	// Limited selection late in the game
-	if (LOOT_IsLateGame())
+	if (IsLateGame())
 		nItemType = LOOT_GetDisposableLateGame(nItemLevel);
 	if( (nItemType % 100) < 10) {
 		nItemType = GetDisposableType();
@@ -3843,7 +3843,7 @@ string GetTreasureRare(int nItemLevel, int nItemType) {
 	Gets a unique item which has not yet been found and is included in the
 	specified categories.
 	
-	Falls back to a rare item if no unique item is available.
+	Falls back to a rare item if no unique item is available or nItemLevel < 15.
 	
 	- nItemLevel: Item level determining the quality of the items we can get
 	- nCategoryMask: Bitmask of allowed categories (see unique item categories)
@@ -3853,34 +3853,29 @@ string GetTreasureRare(int nItemLevel, int nItemType) {
 	JC 2026-12-17                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 string GetTreasureUnique(int nItemLevel, int nCategoryMask) {
-	struct tLootGlobals state;
-	state.robes = LOOT_GetGlobalBitmask("LOOT_U_ROBES");
-	state.equip = LOOT_GetGlobalBitmask("LOOT_U_EQUIP");
-	state.arms = LOOT_GetGlobalBitmask("LOOT_U_ARMS");
-	
+	struct tTreasureGlobals state = GetTreasureGlobals();
 	int nAvailableMask = LOOT_GetUniqueAvailable(nCategoryMask, state);
 	
-	if (nAvailableMask) {
+	if (nAvailableMask /*&& nItemLevel >= 15*/) {
 		int bit = LOOT_FindBit(nAvailableMask, Random(LOOT_CountBits(nAvailableMask)) + 1);
 		// Robe
 		if (bit < 8) {
-			LOOT_SetGlobalBitmask("LOOT_U_ROBES", state.robes | (1 << bit));
-			return LOOT_GetUniqueItem(10 + bit);
+			LOOT_SetGlobalBitmask("LOOT_ROBES", state.robes | (1 << bit));
+			return LOOT_GetUniqueItem(30 + bit);
 		}
 		// Equip
 		else if (bit < 16) {
 			bit -= 8;
-			LOOT_SetGlobalBitmask("LOOT_U_EQUIP", state.equip | (1 << bit));
+			LOOT_SetGlobalBitmask("LOOT_EQUIP", state.equip | (1 << bit));
 			return LOOT_GetUniqueItem(20 + bit);
 		}
 		// Arms
 		else {
 			bit -= 16;
-			LOOT_SetGlobalBitmask("LOOT_U_ARMS", state.arms | (1 << bit));
-			return LOOT_GetUniqueItem(30 + bit);
+			LOOT_SetGlobalBitmask("LOOT_ARMS", state.arms | (1 << bit));
+			return LOOT_GetUniqueItem(10 + bit);
 		}
 	}
-		
 	// If only robes were requested, keep only robes
 	if (nCategoryMask & 0xFFFFFFFC == 0) {
 		return GetTreasureRare(nItemLevel, 441);
@@ -4191,6 +4186,9 @@ void PlaceTreasurePeragus(object oContainer, int numberOfItems, int nItemType) {
 	JC 2026-12-17                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceTreasureUnique(object oContainer, int numberOfItems, int nCategoryMask) {
+	if (!GetIsObjectValid(oContainer))
+		return;
+	
 	int nItemLevel = GetGlobalNumber("G_PC_LEVEL");
 	
 	int i;
@@ -4211,6 +4209,9 @@ void PlaceTreasureUnique(object oContainer, int numberOfItems, int nCategoryMask
 	JC 2026-12-17                                                             */
 ////////////////////////////////////////////////////////////////////////////////
 void PlaceCritterTreasureUnique(object oContainer, int numberOfItems, int nCategoryMask) {
+	if (!GetIsObjectValid(oContainer))
+		return;
+		
 	int nItemLevel = GetGlobalNumber("G_PC_LEVEL");
 	
 	// If both robe types are specified, restrict based on creature alignment

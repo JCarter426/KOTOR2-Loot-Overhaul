@@ -3,14 +3,15 @@
 void main() {
 	if (GetLocalBoolean(OBJECT_SELF, 58) == FALSE) {
 		SetLocalBoolean(OBJECT_SELF, 58, TRUE);
+		object oStore = GetObjectByTag("OondarStore");
 		int nItemQuantity = 1;
 		string sItemName;
-		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 100), GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
-		CreateItemOnObject(GetTreasureNormal(Random(22) + 1, 100), GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
-		CreateItemOnObject(GetTreasureNormal(Random(22) + 1, 100), GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
-		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 200), GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
-		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 300), GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
-		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 400), GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
+		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 100), oStore, nItemQuantity, 0);
+		CreateItemOnObject(GetTreasureNormal(Random(22) + 1, 100), oStore, nItemQuantity, 0);
+		CreateItemOnObject(GetTreasureNormal(Random(22) + 1, 100), oStore, nItemQuantity, 0);
+		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 200), oStore, nItemQuantity, 0);
+		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 300), oStore, nItemQuantity, 0);
+		CreateItemOnObject(GetTreasureNormal(Random(15) + 1, 400), oStore, nItemQuantity, 0);
 		int i;
 		int j;
 		for (i = 0; i < 23; i += 2) {
@@ -28,7 +29,13 @@ void main() {
 			else {
 				sItemName = sItem;
 			}
-			CreateItemOnObject(sItemName, GetObjectByTag("OondarStore", 0), nItemQuantity, 0);
+			CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		}
+		// Hero Gear
+		int nCategoryMask = 0x00000010;
+		PlaceTreasureUnique(oStore, 1, nCategoryMask);
+		// Underworld Gear
+		int nCategoryMask = 0x00000020;
+		PlaceTreasureUnique(oStore, 1, nCategoryMask);
 	}
 }

@@ -27,5 +27,12 @@ void main() {
 			sItemName = GetTreasureSpecific(13, 140);
 		}
 		CreateItemOnObject(sItemName, oLeader, 1, 0);
+		
+		// Jedi Robe, Jedi Gear
+		int nCategoryMask = 0x00000005;
+		struct tTreasureGlobals state = GetTreasureGlobals();
+		if (ShouldUniqueTreasureDrop(state)) {
+			PlaceTreasureUnique(oContainer, 1, nCategoryMask);
+		}
 	}
 }

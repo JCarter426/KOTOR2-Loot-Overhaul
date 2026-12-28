@@ -3,6 +3,7 @@
 void main() {
 	if (GetLocalBoolean(OBJECT_SELF, 58) == FALSE) {
 		SetLocalBoolean(OBJECT_SELF, 58, TRUE);
+		object oStore = GetObjectByTag("kexsstore");
 		int nItemQuantity = 1;
 		string sItemName;
 		int i;
@@ -22,7 +23,10 @@ void main() {
 			else {
 				sItemName = sItem;
 			}
-			CreateItemOnObject(sItemName, GetObjectByTag("kexsstore", 0), nItemQuantity, 0);
+			CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		}
+		// Any
+		int nCategoryMask = 0xFFFFFFFF;
+		PlaceTreasureUnique(oStore, 1, nCategoryMask);
 	}
 }

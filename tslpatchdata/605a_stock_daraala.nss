@@ -3,17 +3,18 @@
 void main() {
 	if (GetLocalBoolean(OBJECT_SELF, 58) == FALSE) {
 		SetLocalBoolean(OBJECT_SELF, 58, TRUE);
+		object oStore = GetObjectByTag("store_daraala");
 		int nItemQuantity = 1;
 		string sItemName = GetTreasureNormal(Random(5) + 5, 440);
-		CreateItemOnObject(sItemName, GetObjectByTag("store_daraala", 0), nItemQuantity, 0);
+		CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		sItemName = GetTreasureNormal(Random(5) + 9, 440);
-		CreateItemOnObject(sItemName, GetObjectByTag("store_daraala", 0), nItemQuantity, 0);
+		CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		sItemName = GetTreasureNormal(Random(5) + 13, 440);
-		CreateItemOnObject(sItemName, GetObjectByTag("store_daraala", 0), nItemQuantity, 0);
+		CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		sItemName = GetTreasureNormal(Random(5) + 13, 244);
-		CreateItemOnObject(sItemName, GetObjectByTag("store_daraala", 0), nItemQuantity, 0);
+		CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		sItemName = GetTreasureNormal(Random(5) + 13, 244);
-		CreateItemOnObject(sItemName, GetObjectByTag("store_daraala", 0), nItemQuantity, 0);
+		CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		int i;
 		int j;
 		for (i = 6; i < 21; i++) {
@@ -31,7 +32,10 @@ void main() {
 			else {
 				sItemName = sItem;
 			}
-			CreateItemOnObject(sItemName, GetObjectByTag("store_daraala", 0), nItemQuantity, 0);
+			CreateItemOnObject(sItemName, oStore, nItemQuantity, 0);
 		}
+		// Jedi Robe
+		int nCategoryMask = 0x00000001;
+		PlaceTreasureUnique(oStore, 1, nCategoryMask);
 	}
 }
