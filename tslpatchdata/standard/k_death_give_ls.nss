@@ -28,7 +28,7 @@ void main()
         }
         AddJournalQuestEntry("LightsaberQuest",10*i);
     }
-    else sItem = GetTreasureSpecific(GetGlobalNumber("G_PC_LEVEL")-2+Random(5),240);
+    else sItem = GetTreasureSpecific(GetGlobalNumber("G_PC_LEVEL")-2+Random(5),140);
 
     CreateItemOnObject( sItem, oRecipient, 1 );
     /*
