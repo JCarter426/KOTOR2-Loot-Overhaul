@@ -42,6 +42,15 @@ This mod is compatible with TSLRCM.
 
 This mod is compatible with the KotOR 2 Community Patch.
 
+Mods containing scripts compiled with the original `k_inc_treas_k2` code will have all of the original loot behavior, including the possibility of spawning duplicate unique items. Mods scripts should be compiled with this mod's `k_inc_treas_k2` code for compatibility. It is not necessary to include the rest of this mod's changes.
+
+Mods may add new unique item drops using two methods:
+
+1. Add a placeable with template `loot_zon_unique` to the module's placeable list and add your own `loot_zon_unique.ncs` script to the module. (Do install the script to override or another global location, as it will shadow every other area's.) See all of the `*loot_zon_unique` scripts for examples.
+2. Create a script which stocks a merchant's inventory. See the scripts `301a_stock_geeda`, `301a_stock_oondar`, `403a_stock_kex`, `501a_stock_margar`, and `605a_stock_daraala` for examples.
+
+The rest of this mod's changes are required in this case.
+
 
 # Credits
 
