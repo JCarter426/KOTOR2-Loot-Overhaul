@@ -24,7 +24,7 @@ void main() {
 			AddJournalQuestEntry("LightsaberQuest", 10 * i, FALSE);
 		}
 		else {
-			sItemName = GetTreasureSpecific(13, 140);
+			sItemName = GetTreasureSpecific(GetGlobalNumber("G_PC_LEVEL") - 2 + Random(5), 140);
 		}
 		CreateItemOnObject(sItemName, oLeader, 1, 0);
 		
